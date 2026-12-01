@@ -4,7 +4,7 @@ Thinkline is a private place on your Mac for voice notes, your life timeline, th
 
 The repository is public so you can read it. It is not open source. See [LICENSE](LICENSE): all rights reserved, no permission to reuse the code.
 
-This repository is the foundation. The five apps open a placeholder window (Core lives in the menu bar and has no Dock icon). The shared Swift package has the module layout and the first rules, including "private, health, and People data never go to the cloud." The database, speech, and AI come in later tickets.
+This repository is the foundation. The five apps open a placeholder window (Core lives in the menu bar and has no Dock icon). They share `~/Library/Application Support/Thinkline`. Core writes a sample record there and listens on a local socket. Line reads that record back. The shared Swift package has the module layout and the first rules, including "private, health, and People data never go to the cloud." The database, speech, and AI come in later tickets.
 
 ## The five apps
 
@@ -16,7 +16,7 @@ This repository is the foundation. The five apps open a placeholder window (Core
 | Map | `app.thinkline.map` | An idea map, with suggested links. |
 | People | `app.thinkline.people` | A private social CRM. |
 
-They share one folder (an App Group, added in a later ticket) and open each other's records with links like `thinkline://person/some-id`. The full design is in [docs/DESIGN.md](docs/DESIGN.md).
+They share `~/Library/Application Support/Thinkline` and open each other's records with links like `thinkline://person/some-id`. Core is the only writer. The other apps connect to Core's socket, `core.sock`, in that folder. The full design is in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## What you need on a Mac
 
@@ -62,7 +62,7 @@ On a Mac this also builds the shared UI module. On Linux that module is left out
 Every pull request runs three checks:
 
 1. **Linux package tests.** `swift test` for ThinklineKit.
-2. **macOS apps and tests.** Generates the Xcode project, builds all five apps without signing them, and runs the package tests.
+2. **macOS apps and tests.** Generates the Xcode project, builds all five apps, and runs the package tests. On your Mac, Xcode signs them ad-hoc ("Sign to Run Locally") and leaves the sandbox off. The GitHub build turns signing off because it does not need a certificate.
 3. **Dependency licence check.** Fails if a Swift package is GPL or AGPL, or if a new package has no licence written down.
 
 ## Licence check when you add a package
@@ -94,4 +94,4 @@ After the first pull request has run once, those check names appear in the list.
 
 ## What is not here yet
 
-Signing, the App Group, the database, the microphone, Whisper, and the AI providers are later tickets. You will need an Apple Developer account before the apps can be signed and share a sandbox folder. You do not need it to build and run the placeholders from Xcode on your own Mac.
+The database, the microphone, Whisper, and the AI providers are later tickets. An Apple Developer account is not needed yet. The apps sign themselves to run on your Mac, and they share a normal folder instead of an App Group. The App Group, the sandbox, and XPC come back before a public release.

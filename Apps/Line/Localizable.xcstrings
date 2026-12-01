@@ -24,6 +24,52 @@
         }
       }
     },
+    "sample.waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for Thinkline Core…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание Thinkline Core…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתין לליבת Thinkline…"
+          }
+        }
+      }
+    },
+    "sample.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinkline Core is not running. Start it, then open Line again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinkline Core не запущено. Запустите его и снова откройте Линию."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ליבת Thinkline אינה פועלת. הפעילו אותה ופתחו שוב את קו."
+          }
+        }
+      }
+    },
     "placeholder.body": {
       "extractionState": "manual",
       "localizations": {

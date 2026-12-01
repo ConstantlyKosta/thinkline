@@ -18,10 +18,13 @@ settings:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.0.1"
     CURRENT_PROJECT_VERSION: "1"
+    # Ad-hoc ("Sign to Run Locally"). No Apple Developer team, and the sandbox stays off.
+    # CI still passes CODE_SIGNING_ALLOWED=NO for the generic macOS build.
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGNING_REQUIRED: "NO"
-    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_ALLOWED: "YES"
+    ENABLE_APP_SANDBOX: "NO"
     ENABLE_HARDENED_RUNTIME: "NO"
     GENERATE_INFOPLIST_FILE: "NO"
     SWIFT_STRICT_CONCURRENCY: complete
@@ -45,6 +48,10 @@ targets:
     dependencies:
       - package: ThinklineKit
         product: TLDesign
+      - package: ThinklineKit
+        product: TLStore
+      - package: ThinklineKit
+        product: TLIPC
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.line
@@ -153,6 +160,10 @@ targets:
     dependencies:
       - package: ThinklineKit
         product: TLDesign
+      - package: ThinklineKit
+        product: TLStore
+      - package: ThinklineKit
+        product: TLIPC
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.core

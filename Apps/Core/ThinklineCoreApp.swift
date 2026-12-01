@@ -1,6 +1,8 @@
 import AppKit
 import SwiftUI
 import TLDesign
+import TLIPC
+import TLStore
 
 @main
 struct ThinklineCoreApp: App {
@@ -26,8 +28,10 @@ struct ThinklineCoreApp: App {
 final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
     private var window: NSWindow?
+    private var socketServer: CoreSocketServer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        startSharedFolder()
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let title = String(localized: "app.name")
         if let button = item.button {
@@ -62,6 +66,23 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
         item.menu = menu
         item.isVisible = true
         statusItem = item
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        socketServer?.stop()
+    }
+
+    /// Writes the sample record, then listens for Line and the other apps.
+    private func startSharedFolder() {
+        let directory = ThinklinePaths.dataDirectory()
+        do {
+            try SampleRecordStore.save(.hello, in: directory)
+            let server = CoreSocketServer(directory: directory)
+            try server.start()
+            socketServer = server
+        } catch {
+            NSLog("Thinkline Core could not open the shared folder: \(error)")
+        }
     }
 
     @objc private func openMainWindow() {
