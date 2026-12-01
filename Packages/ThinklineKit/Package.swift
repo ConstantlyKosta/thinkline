@@ -32,7 +32,7 @@ let appleProducts: [Product] = []
 
 let coreTargets: [Target] = [
     .target(name: "TLModel", dependencies: []),
-    .target(name: "TLStore", dependencies: ["TLModel"]),
+    .target(name: "TLStore", dependencies: ["TLModel", .product(name: "GRDB", package: "GRDB.swift")]),
     .target(name: "TLIPC", dependencies: ["TLModel"]),
     .target(name: "TLCapture", dependencies: ["TLModel"]),
     .target(name: "TLSpeech", dependencies: ["TLModel"]),
@@ -47,7 +47,7 @@ let coreTargets: [Target] = [
     .target(name: "TLTestSupport", dependencies: ["TLAI"]),
 
     .testTarget(name: "TLModelTests", dependencies: ["TLModel"]),
-    .testTarget(name: "TLStoreTests", dependencies: ["TLStore"]),
+    .testTarget(name: "TLStoreTests", dependencies: ["TLStore", "TLExport", "TLModel"]),
     .testTarget(name: "TLIPCTests", dependencies: ["TLIPC", "TLModel"]),
     .testTarget(name: "TLCaptureTests", dependencies: ["TLCapture"]),
     .testTarget(name: "TLSpeechTests", dependencies: ["TLSpeech", "TLModel"]),
@@ -77,6 +77,9 @@ let package = Package(
         .macOS(.v26),
     ],
     products: coreProducts + appleProducts,
+    dependencies: [
+        .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.0.0"),
+    ],
     targets: coreTargets + appleTargets,
     swiftLanguageModes: [.v6]
 )

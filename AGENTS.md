@@ -31,7 +31,7 @@ Do not change the records in `TLModel` or the provider protocols in `TLAI` unles
 - Keep each file under about 400 lines. Split a file that is growing past that.
 - New behaviour needs a test in that module's test target. `swift test --package-path Packages/ThinklineKit` must pass on Linux.
 - Do not add a dependency whose licence is GPL or AGPL. The licence check fails the build on those. Any other new package must be added to `Tools/dependency-licenses.json` with its SPDX licence id, and `THIRD_PARTY_NOTICES.md` must be regenerated with `python3 Tools/check_licenses.py --write`.
-- Prefer MIT, Apache-2.0, or BSD. Do not add STTextView or ffmpeg.
+- Prefer MIT, Apache-2.0, or BSD. Do not add STTextView or ffmpeg. The database library is GRDB (MIT).
 - Do not copy code from the old Rust + Tauri prototype. It is a source of ideas only.
 - Do not commit API keys, notes, recordings of real people, or signing certificates.
 - The Xcode project is generated. Change `project.yml`, not a hand-edited `project.pbxproj`.

@@ -63,7 +63,7 @@ Distribution is a direct download that updates itself with Sparkle. The App Stor
 | Module | Job |
 | --- | --- |
 | TLModel | Records, ids, languages, and how sensitive a record is |
-| TLStore | The shared folder, and the rule that only Core may write |
+| TLStore | The shared folder, the SQLite database, full-text search, and dependency edges |
 | TLIPC | The local socket to Core, and `thinkline://` links between apps |
 | TLCapture | How a recording file is named |
 | TLSpeech | Which speech model a language uses |

@@ -7,6 +7,9 @@ public enum DatabaseRole: Sendable, Equatable {
 
 public enum StoreError: Error, Equatable {
     case readersCannotWrite
+    case dependencyCycle
+    case unknownWorkItem
+    case invalidDependency
 }
 
 public enum StorePolicy {

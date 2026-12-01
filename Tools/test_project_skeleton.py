@@ -39,7 +39,9 @@ def library_dependencies(package_swift: str) -> dict[str, set[str]]:
     found: dict[str, set[str]] = {}
     pattern = re.compile(r"\.target\(name: \"([^\"]+)\", dependencies: \[([^\]]*)\]\)")
     for name, deps in pattern.findall(package_swift):
-        parts = re.findall(r"\"([^\"]+)\"", deps)
+        # External packages are not Thinkline modules. Drop `.product(...)`.
+        without_products = re.sub(r"\.product\([^)]*\)", "", deps)
+        parts = re.findall(r"\"([^\"]+)\"", without_products)
         found[name] = set(parts)
     return found
 
