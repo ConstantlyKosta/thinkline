@@ -1,6 +1,5 @@
 import AppKit
 import SwiftUI
-import TLDesign
 import TLIPC
 import TLStore
 
@@ -11,10 +10,7 @@ struct ThinklineCoreApp: App {
     var body: some Scene {
         // SwiftUI needs a scene. It stays closed so launch shows only the menu-bar icon.
         WindowGroup {
-            PlaceholderScreen(
-                title: String(localized: "app.name"),
-                message: String(localized: "placeholder.body")
-            )
+            CoreRootView()
         }
         .defaultLaunchBehavior(.suppressed)
     }
@@ -192,21 +188,16 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func makeWindow() -> NSWindow {
-        let hosting = NSHostingView(
-            rootView: PlaceholderScreen(
-                title: String(localized: "app.name"),
-                message: String(localized: "placeholder.body")
-            )
-        )
+        let hosting = NSHostingView(rootView: CoreRootView())
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 720, height: 480),
+            contentRect: NSRect(x: 0, y: 0, width: 720, height: 760),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
         window.title = String(localized: "app.name")
         window.contentView = hosting
-        window.setContentSize(NSSize(width: 720, height: 480))
+        window.setContentSize(NSSize(width: 720, height: 760))
         window.minSize = NSSize(width: 480, height: 320)
         window.isReleasedWhenClosed = false
         window.hidesOnDeactivate = false
