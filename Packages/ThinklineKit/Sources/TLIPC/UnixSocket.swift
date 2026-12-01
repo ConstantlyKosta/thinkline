@@ -6,8 +6,9 @@ import Glibc
 #endif
 
 enum UnixSocket {
-    /// `sun_path` is 104 bytes on macOS and 108 on Linux. Stay under both.
-    static let maxPathLength = 100
+    /// `sun_path` holds 104 bytes on macOS and 108 on Linux, including the
+    /// trailing NUL. 103 fits both.
+    static let maxPathLength = 103
 
     static func ignoreBrokenPipes() {
         signal(SIGPIPE, SIG_IGN)

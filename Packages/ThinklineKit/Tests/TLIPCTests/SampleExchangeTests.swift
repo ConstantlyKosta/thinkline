@@ -32,8 +32,10 @@ final class SampleExchangeTests: XCTestCase {
         }
     }
 
+    /// `/tmp` stays short enough for a Unix socket path. The system temp
+    /// folder on a Mac can be longer than `sun_path` allows.
     private func temporaryDirectory() -> URL {
-        FileManager.default.temporaryDirectory
-            .appendingPathComponent("thinkline-ipc-\(UUID().uuidString)", isDirectory: true)
+        let name = String(UUID().uuidString.prefix(8))
+        return URL(fileURLWithPath: "/tmp/tl-\(name)", isDirectory: true)
     }
 }
