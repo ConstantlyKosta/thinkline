@@ -53,19 +53,42 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thinkline Core is not running. Start it, then open Line again."
+            "value": "Thinkline Core is not running. Line will connect when Core starts."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thinkline Core не запущено. Запустите его и снова откройте Линию."
+            "value": "Thinkline Core не запущено. Линия подключится, когда оно запустится."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ליבת Thinkline אינה פועלת. הפעילו אותה ופתחו שוב את קו."
+            "value": "ליבת Thinkline אינה פועלת. קו יתחבר כשהיא תתחיל."
+          }
+        }
+      }
+    },
+    "line.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notes yet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока нет заметок."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין הערות."
           }
         }
       }

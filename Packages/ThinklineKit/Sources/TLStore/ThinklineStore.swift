@@ -3,7 +3,8 @@ import GRDB
 import TLModel
 
 /// Opens the shared SQLite file. Only a writer may change it.
-public final class ThinklineStore {
+/// Database access goes through GRDB's queue, so the store can be used from the socket threads.
+public final class ThinklineStore: @unchecked Sendable {
     public let role: DatabaseRole
     private let queue: DatabaseQueue
 
@@ -31,6 +32,15 @@ public final class ThinklineStore {
         try StorePolicy.authorizeWrite(role)
         try queue.write { db in
             try entry.save(db)
+        }
+    }
+
+    public func recentEntries(limit: Int = 50) throws -> [StoredEntry] {
+        try queue.read { db in
+            try StoredEntry
+                .order(Column("occurred_at").desc)
+                .limit(limit)
+                .fetchAll(db)
         }
     }
 

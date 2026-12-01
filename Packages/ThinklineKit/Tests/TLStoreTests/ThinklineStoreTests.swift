@@ -48,6 +48,27 @@ final class ThinklineStoreTests: XCTestCase {
         XCTAssertTrue(markdown.contains("Renew the passport"))
     }
 
+    func testRecentEntriesComeBackNewestFirst() throws {
+        let store = try ThinklineStore.open(at: directory, role: .writer)
+        let older = StoredEntry(
+            id: "older",
+            occurredAt: Date(timeIntervalSince1970: 1_700_000_000),
+            kind: .text,
+            language: .english,
+            transcript: "Older note"
+        )
+        let newer = StoredEntry(
+            id: "newer",
+            occurredAt: Date(timeIntervalSince1970: 1_700_000_100),
+            kind: .text,
+            language: .english,
+            transcript: "Newer note"
+        )
+        try store.writeEntry(older)
+        try store.writeEntry(newer)
+        XCTAssertEqual(try store.recentEntries().map(\.id), ["newer", "older"])
+    }
+
     func testFullTextSearchFindsOneNote() throws {
         let store = try ThinklineStore.open(at: directory, role: .writer)
         let when = Date(timeIntervalSince1970: 1_700_000_000)

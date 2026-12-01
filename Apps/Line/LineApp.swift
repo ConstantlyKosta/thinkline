@@ -14,19 +14,45 @@ struct LineApp: App {
 }
 
 private struct LineRoot: View {
-    @State private var message = String(localized: "sample.waiting")
+    @State private var connection = CoreConnection(directory: ThinklinePaths.dataDirectory())
+    @State private var phase = CoreConnection.Phase.connecting
+    @State private var entries: [IPCEntrySummary] = []
 
     var body: some View {
-        PlaceholderScreen(
-            title: String(localized: "app.name"),
-            message: message
-        )
+        Group {
+            if phase == .live, !entries.isEmpty {
+                List(entries) { entry in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(entry.text)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(entry.occurredAt.formatted(date: .abbreviated, time: .shortened))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } else if phase == .live {
+                PlaceholderScreen(
+                    title: String(localized: "app.name"),
+                    message: String(localized: "line.empty")
+                )
+            } else {
+                PlaceholderScreen(
+                    title: String(localized: "app.name"),
+                    message: String(localized: "sample.unavailable")
+                )
+            }
+        }
+        .frame(minWidth: 480, minHeight: 320)
         .task {
-            let directory = ThinklinePaths.dataDirectory()
-            let text = await Task.detached {
-                try? CoreSocketClient.readSample(in: directory).text
-            }.value
-            message = text ?? String(localized: "sample.unavailable")
+            connection.start { next in
+                Task { @MainActor in
+                    phase = next
+                }
+            } onEntries: { next in
+                Task { @MainActor in
+                    entries = next
+                }
+            }
         }
     }
 }

@@ -20,7 +20,7 @@ Four apps plus a menu-bar helper ship together. Each app does one job.
 - **Map** shows ideas and suggested links between notes.
 - **People** shows a person, when you last spoke, and a nudge when someone is overdue.
 
-Core writes the shared data in `~/Library/Application Support/Thinkline`. The other apps read. They send changes to Core over a Unix socket in that folder (`core.sock`), so two apps cannot write at the same time. A link such as `thinkline://person/<id>` opens the record in the right app.
+Core writes the shared data in `~/Library/Application Support/Thinkline`. The other apps read. They send create, update, and complete requests to Core over a Unix socket in that folder (`core.sock`), and Core tells them when a record changes. Line shows the recent notes and updates while it is open. If Core is quit, Line says so and connects again when Core starts. Core also asks macOS to open it at login. A link such as `thinkline://person/<id>` opens the record in the right app.
 
 Bundle ids: `app.thinkline.core`, `app.thinkline.line`, `app.thinkline.focus`, `app.thinkline.map`, `app.thinkline.people`. The apps are ad-hoc signed, with the sandbox off, until there is an Apple Developer account. The App Group `group.app.thinkline` and XPC come back with that account.
 
@@ -64,7 +64,7 @@ Distribution is a direct download that updates itself with Sparkle. The App Stor
 | --- | --- |
 | TLModel | Records, ids, languages, and how sensitive a record is |
 | TLStore | The shared folder, the SQLite database, full-text search, dependency edges, and task timing |
-| TLIPC | The local socket to Core, and `thinkline://` links between apps |
+| TLIPC | The local socket to Core, change notifications, and `thinkline://` links between apps |
 | TLCapture | How a recording file is named |
 | TLSpeech | Which speech model a language uses |
 | TLEmbed | Embedding model id, and the rule that different models cannot be compared |
