@@ -10,6 +10,8 @@ public enum StoreError: Error, Equatable {
     case dependencyCycle
     case unknownWorkItem
     case invalidDependency
+    case unknownTask
+    case invalidTask
 }
 
 public enum StorePolicy {

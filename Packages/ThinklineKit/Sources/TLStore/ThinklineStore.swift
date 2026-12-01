@@ -189,4 +189,93 @@ public final class ThinklineStore {
         let edges = try DependencyEdge.fetchAll(db)
         return (Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) }), edges)
     }
+
+    /// Inserts a new task, or updates one. Completion is `completeTask`: saving
+    /// keeps the stored status so an expired task cannot leave that zone quietly.
+    public func saveTask(_ task: StoredTask) throws {
+        try StorePolicy.authorizeWrite(role)
+        try TaskRules.validate(task)
+        try queue.write { db in
+            if let existing = try StoredTask.fetchOne(db, key: task.id) {
+                var updated = task
+                updated.status = existing.status
+                updated.completedAt = existing.completedAt
+                try updated.update(db)
+            } else {
+                var inserted = task
+                inserted.status = .open
+                inserted.completedAt = nil
+                try inserted.insert(db)
+            }
+        }
+    }
+
+    public func task(id: RecordID) throws -> StoredTask? {
+        try queue.read { db in
+            try StoredTask.fetchOne(db, key: id.rawValue)
+        }
+    }
+
+    /// Adds a finished timing session and its length onto `actualTimeSpent`.
+    public func logTime(taskID: RecordID, startedAt: Date, endedAt: Date) throws -> TimeLog {
+        try StorePolicy.authorizeWrite(role)
+        guard endedAt >= startedAt else {
+            throw StoreError.invalidTask
+        }
+        return try queue.write { db in
+            guard var task = try StoredTask.fetchOne(db, key: taskID.rawValue) else {
+                throw StoreError.unknownTask
+            }
+            let entry = TimeLog(
+                id: UUID().uuidString,
+                taskId: task.id,
+                startedAt: startedAt,
+                endedAt: endedAt
+            )
+            try entry.insert(db)
+            task.actualTimeSpent += endedAt.timeIntervalSince(startedAt)
+            try task.update(db)
+            return entry
+        }
+    }
+
+    /// Completes the task. An expired task is recorded in the Hall of Shame.
+    /// Completing it again does not add a second record.
+    @discardableResult
+    public func completeTask(id: RecordID, at completedAt: Date = Date()) throws -> HallOfShameEntry? {
+        try StorePolicy.authorizeWrite(role)
+        return try queue.write { db in
+            guard var task = try StoredTask.fetchOne(db, key: id.rawValue) else {
+                throw StoreError.unknownTask
+            }
+            if task.status == .done {
+                return try HallOfShameEntry
+                    .filter(Column("task_id") == task.id)
+                    .fetchOne(db)
+            }
+            task.status = .done
+            task.completedAt = completedAt
+            try task.update(db)
+            guard let dueAt = task.dueAt, completedAt > dueAt else {
+                return nil
+            }
+            let entry = HallOfShameEntry(
+                id: UUID().uuidString,
+                taskId: task.id,
+                dueAt: dueAt,
+                completedAt: completedAt,
+                overdueSeconds: completedAt.timeIntervalSince(dueAt)
+            )
+            try entry.insert(db)
+            return entry
+        }
+    }
+
+    public func hallOfShame() throws -> [HallOfShameEntry] {
+        try queue.read { db in
+            try HallOfShameEntry
+                .order(Column("completed_at").asc)
+                .fetchAll(db)
+        }
+    }
 }

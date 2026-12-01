@@ -15,6 +15,9 @@ enum StoreSchema {
             migrator.registerMigration("v2-dependencies") { db in
                 try createDependencies(db)
             }
+            migrator.registerMigration("v3-task-timeline") { db in
+                try createTaskTimeline(db)
+            }
         }
     }
 
@@ -132,6 +135,30 @@ enum StoreSchema {
                 (kind = 'requires' AND group_key IS NULL)
                 OR (kind = 'alternative' AND group_key IS NOT NULL)
                 """)
+        }
+    }
+
+    static func createTaskTimeline(_ db: Database) throws {
+        try db.alter(table: "task") { table in
+            table.add(column: "urgency", .double).notNull().defaults(to: 0)
+                .check(sql: "urgency >= 0 AND urgency <= 1")
+            table.add(column: "importance", .double).notNull().defaults(to: 0)
+                .check(sql: "importance >= 0 AND importance <= 1")
+            table.add(column: "expected_duration", .double)
+                .check(sql: "expected_duration IS NULL OR expected_duration >= 0")
+            table.add(column: "actual_time_spent", .double).notNull().defaults(to: 0)
+                .check(sql: "actual_time_spent >= 0")
+            table.add(column: "progress", .double).notNull().defaults(to: 0)
+                .check(sql: "progress >= 0 AND progress <= 1")
+            table.add(column: "completed_at", .datetime)
+        }
+        try db.create(table: "hall_of_shame") { table in
+            table.column("id", .text).primaryKey()
+            table.column("task_id", .text).notNull().indexed().references("task", onDelete: .cascade)
+            table.column("due_at", .datetime).notNull()
+            table.column("completed_at", .datetime).notNull()
+            table.column("overdue_seconds", .double).notNull()
+            table.check(sql: "overdue_seconds > 0")
         }
     }
 }

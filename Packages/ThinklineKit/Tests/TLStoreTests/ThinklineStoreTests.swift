@@ -94,6 +94,12 @@ final class ThinklineStoreTests: XCTestCase {
         )
         try queue.write { db in
             try entry.insert(db)
+            try db.execute(
+                sql: """
+                    INSERT INTO task (id, title, status, priority)
+                    VALUES ('old-task', 'Old', 'open', 1)
+                    """
+            )
         }
 
         try StoreSchema.migrator().migrate(queue)
@@ -101,6 +107,15 @@ final class ThinklineStoreTests: XCTestCase {
             try StoredEntry.fetchOne(db, key: "kept")
         }
         XCTAssertEqual(loaded?.transcript, "שלום")
+        let oldTask = try queue.read { db in
+            try StoredTask.fetchOne(db, key: "old-task")
+        }
+        XCTAssertEqual(oldTask?.title, "Old")
+        XCTAssertEqual(oldTask?.urgency, 0)
+        XCTAssertEqual(oldTask?.importance, 0)
+        XCTAssertEqual(oldTask?.progress, 0)
+        XCTAssertEqual(oldTask?.actualTimeSpent, 0)
+        XCTAssertNil(oldTask?.dueAt)
         let names = try queue.read { db in
             try String.fetchAll(
                 db,
@@ -109,7 +124,7 @@ final class ThinklineStoreTests: XCTestCase {
                     WHERE name IN (
                         'entry', 'entry_fts', 'embedding', 'task', 'time_log', 'project',
                         'person', 'link', 'metric', 'suggestion', 'ai_job',
-                        'work_item', 'item_dependency'
+                        'work_item', 'item_dependency', 'hall_of_shame'
                     )
                     ORDER BY name
                     """
@@ -118,8 +133,9 @@ final class ThinklineStoreTests: XCTestCase {
         XCTAssertEqual(
             names,
             [
-                "ai_job", "embedding", "entry", "entry_fts", "item_dependency", "link",
-                "metric", "person", "project", "suggestion", "task", "time_log", "work_item",
+                "ai_job", "embedding", "entry", "entry_fts", "hall_of_shame", "item_dependency",
+                "link", "metric", "person", "project", "suggestion", "task", "time_log",
+                "work_item",
             ]
         )
     }
