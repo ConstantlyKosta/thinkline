@@ -162,6 +162,110 @@
         }
       }
     },
+    "menu.voiceStart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Start voice note" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Начать голосовую заметку" } },
+        "he": { "stringUnit": { "state": "translated", "value": "התחלת הערה קולית" } }
+      }
+    },
+    "menu.voiceStop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stop voice note" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Остановить голосовую заметку" } },
+        "he": { "stringUnit": { "state": "translated", "value": "עצירת הערה קולית" } }
+      }
+    },
+    "menu.voiceHotkey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Voice hotkey…" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Горячая клавиша…" } },
+        "he": { "stringUnit": { "state": "translated", "value": "קיצור מקשים…" } }
+      }
+    },
+    "menu.speechLanguage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Speech language" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Язык речи" } },
+        "he": { "stringUnit": { "state": "translated", "value": "שפת הדיבור" } }
+      }
+    },
+    "menu.speech.automatic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Automatic" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Автоматически" } },
+        "he": { "stringUnit": { "state": "translated", "value": "אוטומטי" } }
+      }
+    },
+    "menu.speech.english": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "English" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Английский" } },
+        "he": { "stringUnit": { "state": "translated", "value": "אנגלית" } }
+      }
+    },
+    "menu.speech.russian": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Russian" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Русский" } },
+        "he": { "stringUnit": { "state": "translated", "value": "רוסית" } }
+      }
+    },
+    "menu.speech.hebrew": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Hebrew" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Иврит" } },
+        "he": { "stringUnit": { "state": "translated", "value": "עברית" } }
+      }
+    },
+    "voice.transcribing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Transcribing…" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Расшифровка…" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מתמלל…" } }
+      }
+    },
+    "voice.downloading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Downloading the speech model…" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Загрузка модели речи…" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מוריד את מודל הדיבור…" } }
+      }
+    },
+    "voice.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Transcription failed. The recording is saved." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Не удалось расшифровать. Запись сохранена." } },
+        "he": { "stringUnit": { "state": "translated", "value": "התמלול נכשל. ההקלטה נשמרה." } }
+      }
+    },
+    "voice.hotkeyPrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Press a shortcut that includes Control, Option, Shift, or Command." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Нажмите сочетание с Control, Option, Shift или Command." } },
+        "he": { "stringUnit": { "state": "translated", "value": "לחצו על קיצור שכולל Control,‏ Option,‏ Shift או Command." } }
+      }
+    },
+    "voice.recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Recording a voice note" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Идёт запись голосовой заметки" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מקליט הערה קולית" } }
+      }
+    },
     "menu.openWindow": {
       "extractionState": "manual",
       "localizations": {

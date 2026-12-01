@@ -1,7 +1,9 @@
 import AppKit
 import SwiftUI
+import TLCapture
 import TLDesign
 import TLIPC
+import TLSpeech
 import TLStore
 
 @main
@@ -31,6 +33,8 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     private var noteWindow: NSWindow?
     private var socketServer: CoreSocketServer?
     private var commands: CoreCommands?
+    private var voice: VoiceNoteController?
+    private let hotkeyPrompt = HotkeyPrompt()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         startSharedFolder()
@@ -49,35 +53,13 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
             button.toolTip = title
         }
 
-        let menu = NSMenu()
-        let noteItem = NSMenuItem(
-            title: String(localized: "menu.newNote"),
-            action: #selector(newNote),
-            keyEquivalent: "n"
-        )
-        noteItem.target = self
-        let openItem = NSMenuItem(
-            title: String(localized: "menu.openWindow"),
-            action: #selector(openMainWindow),
-            keyEquivalent: "o"
-        )
-        openItem.target = self
-        let quitItem = NSMenuItem(
-            title: String(localized: "menu.quit"),
-            action: #selector(quit),
-            keyEquivalent: "q"
-        )
-        quitItem.target = self
-        menu.addItem(noteItem)
-        menu.addItem(openItem)
-        menu.addItem(.separator())
-        menu.addItem(quitItem)
-        item.menu = menu
         item.isVisible = true
         statusItem = item
+        refreshMenu()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        voice?.stopWithoutTranscribing()
         socketServer?.stop()
     }
 
@@ -94,13 +76,51 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
             try server.start()
             self.commands = commands
             socketServer = server
+            voice = VoiceNoteController(commands: commands, directory: directory, server: server) { [weak self] in
+                self?.refreshMenu()
+            }
+            refreshMenu()
             CoreLoginItem.registerIfNeeded()
         } catch {
             NSLog("Thinkline Core could not open the shared folder: \(error)")
         }
     }
 
-    @objc private func newNote() {
+    func refreshMenu() {
+        let state = CoreMenu.State(
+            recording: voice?.isRecording ?? false,
+            hotkey: voice?.voiceHotkey ?? .standard,
+            choice: voice?.speechChoice ?? .automatic
+        )
+        statusItem?.menu = CoreMenu.build(state: state, target: self)
+        statusItem?.button?.toolTip = voice?.isRecording == true
+            ? String(localized: "voice.recording")
+            : String(localized: "app.name")
+    }
+
+    @objc func toggleVoice() {
+        voice?.toggle()
+        refreshMenu()
+    }
+
+    @objc func chooseHotkey() {
+        hotkeyPrompt.show { window in
+            self.present(window)
+        } onCapture: { shortcut in
+            self.voice?.updateHotkey(shortcut)
+        }
+    }
+
+    @objc func setSpeechLanguage(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String,
+              let choice = SpeechLanguageChoice(rawValue: raw)
+        else {
+            return
+        }
+        voice?.updateChoice(choice)
+    }
+
+    @objc func newNote() {
         let noteWindow = noteWindow ?? makeNoteWindow()
         self.noteWindow = noteWindow
         Task { @MainActor in
@@ -144,7 +164,7 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    @objc private func openMainWindow() {
+    @objc func openMainWindow() {
         let mainWindow = window ?? makeWindow()
         window = mainWindow
         // The status menu is still open here. A window ordered front during
@@ -187,7 +207,7 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    @objc private func quit() {
+    @objc func quit() {
         NSApp.terminate(nil)
     }
 

@@ -164,6 +164,10 @@ targets:
         product: TLStore
       - package: ThinklineKit
         product: TLIPC
+      - package: ThinklineKit
+        product: TLCapture
+      - package: ThinklineKit
+        product: TLSpeech
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.core
@@ -175,6 +179,13 @@ targets:
         CFBundleDisplayName: Thinkline Core
         # Menu-bar helper: no Dock icon. The menu can still open a window.
         LSUIElement: true
+        NSMicrophoneUsageDescription: Thinkline Core uses the microphone to record a voice note you start yourself.
+        NSSpeechRecognitionUsageDescription: Thinkline Core uses on-device Apple Speech when a Whisper model is not on this Mac. Voice notes are not sent to Apple.
+    preBuildScripts:
+      - name: Copy whisper-cli into the app
+        basedOnDependencyAnalysis: false
+        script: |
+          bash "${SRCROOT}/Tools/copy-whisper.sh"
     scheme:
       management:
         shared: true

@@ -50,7 +50,7 @@ let coreTargets: [Target] = [
     .testTarget(name: "TLStoreTests", dependencies: ["TLStore", "TLExport", "TLModel"]),
     .testTarget(name: "TLIPCTests", dependencies: ["TLIPC", "TLModel"]),
     .testTarget(name: "TLCaptureTests", dependencies: ["TLCapture"]),
-    .testTarget(name: "TLSpeechTests", dependencies: ["TLSpeech", "TLModel"]),
+    .testTarget(name: "TLSpeechTests", dependencies: ["TLSpeech", "TLModel", "TLCapture"]),
     .testTarget(name: "TLEmbedTests", dependencies: ["TLEmbed"]),
     .testTarget(name: "TLAITests", dependencies: ["TLAI", "TLModel"]),
     .testTarget(name: "TLExtractTests", dependencies: ["TLExtract", "TLModel"]),

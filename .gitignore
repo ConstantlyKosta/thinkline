@@ -28,6 +28,9 @@ Apps/Focus/Info.plist
 Apps/Map/Info.plist
 Apps/People/Info.plist
 
+# whisper.cpp is built locally. The ggml models are downloaded into Application Support.
+ThirdParty/
+
 # Secrets and signing material. Never commit these.
 .env
 *.p12
