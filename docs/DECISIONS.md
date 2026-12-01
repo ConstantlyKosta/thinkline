@@ -1,0 +1,31 @@
+# Decisions
+
+A decision stays in this file even if a later one replaces it. New entries go at the top of the date, or under a new date.
+
+## 2026-12-01
+
+- The code is public on GitHub at `ConstantlyKosta/thinkline`, and it is not open source. Copyright (c) 2026 Konstantin Domnin. All rights reserved. No reuse is granted.
+- Mac first. An iPhone companion comes second, starting as capture plus a web view.
+- Four separate apps from the first release, plus the Thinkline Core menu-bar helper, on one shared data layer.
+- Core is the only writer of the shared SQLite database. Line, Focus, Map, and People read. They send changes to Core.
+- Bundle ids are `app.thinkline.core`, `app.thinkline.line`, `app.thinkline.focus`, `app.thinkline.map`, and `app.thinkline.people`. The shared folder will use the App Group `group.app.thinkline`.
+- Apps open records with `thinkline://` URLs.
+- English, Russian, and Hebrew are required for voice notes and the interface, including right-to-left layout. The interface uses leading and trailing edges, never left and right.
+- The owner picks the speech-to-text model, the embedding model, and the AI provider. The app ships with recommended defaults.
+- The AI provider is either LM Studio's OpenAI-compatible local server, or a cloud OpenAI-compatible API through the MacPaw/OpenAI client.
+- Speech-to-text uses whisper.cpp. Hebrew uses the ivrit.ai Hebrew Whisper model. Embeddings and speech run inside Core.
+- The default embedding model is Qwen3-Embedding-0.6B (Apache-2.0). EmbeddingGemma is optional only.
+- 8 GB Macs are supported with a smaller (about 4B) local model, or the cloud. 16 GB is the comfortable local default (about a 9B model).
+- Private entries, health data, and People data never go to a cloud AI.
+- Rebuild in native Swift. The Rust and Tauri timeline prototype is a source of ideas only, and its code is not copied.
+- Minimum system is macOS 26.
+- Distribution is a signed direct download with Sparkle updates. An App Store build comes later, without Sparkle.
+- The Xcode project is generated from `project.yml` with XcodeGen. The five app targets are Thinkline Core (menu-bar app, `LSUIElement`, no Dock icon), Line, Focus, Map, and People.
+- Shared code is the Swift package ThinklineKit. Modules depend downward only. The shared UI module is not part of the Linux build.
+- Link suggestions, correlations, the focus picker, and people cadence are separate modules (TLLinking, TLCorrelation, TLFocus, TLPeople), each with its own test.
+- Dependencies must not be GPL or AGPL. CI fails the build if one is added.
+- Logic is tested with `swift test` on Linux and on macOS. A file stays under about 400 lines.
+
+Resolved the same day, and not reopened here: the product languages, four apps rather than one, a user-selectable cloud fallback, the 8 GB minimum Mac, the native Swift stack, direct download before the App Store, a public repository, and Qwen3-Embedding-0.6B as the default embedding model.
+
+Not decided: mixed-language recordings, Hebrew calendar dates, an Obsidian-style Markdown folder, and how many nudges a day is too many.

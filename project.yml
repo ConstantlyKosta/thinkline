@@ -1,0 +1,184 @@
+name: Thinkline
+options:
+  bundleIdPrefix: app.thinkline
+  deploymentTarget:
+    macOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  usesTabs: false
+  indentWidth: 4
+  tabWidth: 4
+  xcodeVersion: "26.6"
+attributes:
+  ORGANIZATIONNAME: Konstantin Domnin
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    ENABLE_HARDENED_RUNTIME: "NO"
+    GENERATE_INFOPLIST_FILE: "NO"
+    SWIFT_STRICT_CONCURRENCY: complete
+packages:
+  ThinklineKit:
+    path: Packages/ThinklineKit
+fileGroups:
+  - README.md
+  - AGENTS.md
+  - LICENSE
+  - docs
+targets:
+  Line:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Apps/Line
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: ThinklineKit
+        product: TLDesign
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.line
+        PRODUCT_NAME: Line
+    info:
+      path: Apps/Line/Info.plist
+      properties: &appInfo
+        CFBundleDisplayName: Line
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: Copyright (c) 2026 Konstantin Domnin. All rights reserved.
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+        CFBundleLocalizations:
+          - en
+          - ru
+          - he
+        # Every app claims thinkline:// for now. A later ticket routes each path to one app.
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Viewer
+            CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes:
+              - thinkline
+    scheme:
+      management:
+        shared: true
+  Focus:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Apps/Focus
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: ThinklineKit
+        product: TLDesign
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.focus
+        PRODUCT_NAME: Focus
+    info:
+      path: Apps/Focus/Info.plist
+      properties:
+        <<: *appInfo
+        CFBundleDisplayName: Focus
+    scheme:
+      management:
+        shared: true
+  Map:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Apps/Map
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: ThinklineKit
+        product: TLDesign
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.map
+        PRODUCT_NAME: Map
+    info:
+      path: Apps/Map/Info.plist
+      properties:
+        <<: *appInfo
+        CFBundleDisplayName: Map
+    scheme:
+      management:
+        shared: true
+  People:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Apps/People
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: ThinklineKit
+        product: TLDesign
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.people
+        PRODUCT_NAME: People
+    info:
+      path: Apps/People/Info.plist
+      properties:
+        <<: *appInfo
+        CFBundleDisplayName: People
+    scheme:
+      management:
+        shared: true
+  ThinklineCore:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Apps/Core
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: ThinklineKit
+        product: TLDesign
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.core
+        PRODUCT_NAME: ThinklineCore
+    info:
+      path: Apps/Core/Info.plist
+      properties:
+        <<: *appInfo
+        CFBundleDisplayName: Thinkline Core
+        # Menu-bar helper: no Dock icon. The menu can still open a window.
+        LSUIElement: true
+    scheme:
+      management:
+        shared: true
+schemes:
+  Thinkline:
+    build:
+      targets:
+        ThinklineCore: all
+        Line: all
+        Focus: all
+        Map: all
+        People: all
+      parallelizeBuild: true
+    run:
+      config: Debug
+      executable: Line
+    management:
+      shared: true

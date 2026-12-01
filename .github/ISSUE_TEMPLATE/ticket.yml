@@ -1,0 +1,65 @@
+name: Ticket
+description: One small piece of Thinkline work for a single pull request
+title: "[M?-??] "
+labels: []
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: The one module this ticket touches, for example TLSpeech.
+      placeholder: TLSpeech
+    validations:
+      required: true
+
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on
+      description: Tickets that have to be merged first. Write "none" if there are none.
+      placeholder: M3-02
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What this change should do, in a few sentences.
+      placeholder: Hebrew notes use the ivrit.ai Whisper model with the language forced to Hebrew.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: Checklist. Each line should be something a reviewer can verify.
+      placeholder: |
+        - [ ] Fixture clips in Fixtures/audio/he transcribe under the agreed error rate
+        - [ ] Unit tests cover the language router
+        - [ ] No other module changed
+    validations:
+      required: true
+
+  - type: textarea
+    id: try-it
+    attributes:
+      label: Try it
+      description: Steps the owner can run on a Mac, in plain language.
+      placeholder: Record 10 seconds of Hebrew with the hotkey. The text appears in Line.
+    validations:
+      required: true
+
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limits
+      description: Size, licence, and scope limits.
+      value: |
+        - About 400 changed lines at most
+        - No new dependency without a licence note in Tools/dependency-licenses.json
+        - No GPL or AGPL dependency
+        - Private, health, and People data still never go to the cloud
+    validations:
+      required: true
