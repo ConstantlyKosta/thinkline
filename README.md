@@ -39,9 +39,11 @@ xcodegen generate
 open Thinkline.xcodeproj
 ```
 
-In Xcode, choose the Line scheme at the top and press Run. Do the same for Focus, Map, People, and ThinklineCore. Each one shows a short placeholder in English. Core has no Dock icon. Its menu-bar item can open a window.
+In Xcode, choose the Line scheme at the top and press Run. Do the same for Focus, Map, and People. Each one shows a short placeholder in English.
 
-To see Russian or Hebrew, open the scheme editor, set the App Language under Run, and run again. Hebrew should mirror: text starts on the right. The apps use leading and trailing edges, not left and right.
+For ThinklineCore, press Run and look at the menu bar, not the Dock. Core has no Dock icon. A brain icon appears in the menu bar. Click it for Open window and Quit. Open window brings the placeholder in front of other apps.
+
+To see Russian or Hebrew, open the scheme editor, set the App Language under Run, and run again. The words change. Mirroring Hebrew so the text starts on the right is deferred. See [docs/DECISIONS.md](docs/DECISIONS.md).
 
 The generated `Thinkline.xcodeproj` and the `Info.plist` files are not committed. `project.yml` is the source. After you pull new changes, run `xcodegen generate` again.
 

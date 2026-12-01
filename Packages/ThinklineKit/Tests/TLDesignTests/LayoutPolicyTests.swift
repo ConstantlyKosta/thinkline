@@ -3,6 +3,8 @@ import TLModel
 @testable import TLDesign
 
 final class LayoutPolicyTests: XCTestCase {
+    // TODO: This does not check that a Hebrew window is right-aligned on screen.
+    // That layout fix is deferred. See docs/DECISIONS.md.
     func testHebrewIsMirroredAndThePlaceholderKeepsItsText() {
         XCTAssertTrue(LayoutPolicy.usesLeadingAndTrailing)
         XCTAssertTrue(LayoutPolicy.isMirrored(.hebrew))

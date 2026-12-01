@@ -1,31 +1,137 @@
+import AppKit
 import SwiftUI
 import TLDesign
 
 @main
 struct ThinklineCoreApp: App {
-    var body: some Scene {
-        MenuBarExtra {
-            CoreMenu()
-        } label: {
-            Label("app.name", systemImage: "brain.head.profile")
-        }
+    @NSApplicationDelegateAdaptor(CoreAppDelegate.self) private var appDelegate
 
-        Window(String(localized: "app.name"), id: "main") {
+    var body: some Scene {
+        // SwiftUI needs a scene. It stays closed so launch shows only the menu-bar icon.
+        WindowGroup {
             PlaceholderScreen(
                 title: String(localized: "app.name"),
                 message: String(localized: "placeholder.body")
             )
         }
-        .defaultSize(width: 720, height: 480)
+        .defaultLaunchBehavior(.suppressed)
     }
 }
 
-private struct CoreMenu: View {
-    @Environment(\.openWindow) private var openWindow
+/// Menu-bar icon for Core.
+///
+/// SwiftUI `MenuBarExtra` did not appear when this app is an agent (no Dock icon)
+/// and also has a window scene. A normal status item does.
+@MainActor
+final class CoreAppDelegate: NSObject, NSApplicationDelegate {
+    private var statusItem: NSStatusItem?
+    private var window: NSWindow?
 
-    var body: some View {
-        Button("menu.openWindow") {
-            openWindow(id: "main")
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        let title = String(localized: "app.name")
+        if let button = item.button {
+            if let image = NSImage(
+                systemSymbolName: "brain.head.profile",
+                accessibilityDescription: title
+            ) {
+                image.isTemplate = true
+                button.image = image
+            } else {
+                button.title = "TL"
+            }
+            button.toolTip = title
         }
+
+        let menu = NSMenu()
+        let openItem = NSMenuItem(
+            title: String(localized: "menu.openWindow"),
+            action: #selector(openMainWindow),
+            keyEquivalent: "o"
+        )
+        openItem.target = self
+        let quitItem = NSMenuItem(
+            title: String(localized: "menu.quit"),
+            action: #selector(quit),
+            keyEquivalent: "q"
+        )
+        quitItem.target = self
+        menu.addItem(openItem)
+        menu.addItem(.separator())
+        menu.addItem(quitItem)
+        item.menu = menu
+        item.isVisible = true
+        statusItem = item
+    }
+
+    @objc private func openMainWindow() {
+        let mainWindow = window ?? makeWindow()
+        window = mainWindow
+        // The status menu is still open here. A window ordered front during
+        // that click is dropped when the menu closes, so show it on the next turn.
+        Task { @MainActor in
+            self.present(mainWindow)
+        }
+    }
+
+    /// Bring the placeholder in front and give it the keyboard.
+    ///
+    /// Core is an `LSUIElement` app, so it is not the active app when this menu
+    /// item runs. `NSApp.activate()` only asks, and macOS 27 leaves the app in
+    /// the background, which hides the new window behind whatever was in front.
+    /// `activate(ignoringOtherApps:)` still brings an accessory app forward.
+    /// The window is lifted above other apps until that activation lands.
+    private func present(_ window: NSWindow) {
+        if window.isMiniaturized {
+            window.deminiaturize(nil)
+        }
+        if !window.isVisible {
+            window.center()
+        }
+        window.level = .floating
+        NSApp.unhide(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        window.orderFrontRegardless()
+        window.makeKeyAndOrderFront(nil)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard window.isVisible else { return }
+            if NSApp.isActive {
+                window.level = .normal
+                window.makeKeyAndOrderFront(nil)
+            } else {
+                NSApp.activate(ignoringOtherApps: true)
+                window.orderFrontRegardless()
+                window.makeKey()
+            }
+        }
+    }
+
+    @objc private func quit() {
+        NSApp.terminate(nil)
+    }
+
+    private func makeWindow() -> NSWindow {
+        let hosting = NSHostingView(
+            rootView: PlaceholderScreen(
+                title: String(localized: "app.name"),
+                message: String(localized: "placeholder.body")
+            )
+        )
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 720, height: 480),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = String(localized: "app.name")
+        window.contentView = hosting
+        window.setContentSize(NSSize(width: 720, height: 480))
+        window.minSize = NSSize(width: 480, height: 320)
+        window.isReleasedWhenClosed = false
+        window.hidesOnDeactivate = false
+        window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
+        window.center()
+        return window
     }
 }
