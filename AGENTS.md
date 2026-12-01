@@ -4,7 +4,7 @@ Thinkline is a private Mac app. These rules apply to every change.
 
 ## What this product is
 
-Five macOS apps share one SQLite database. Thinkline Core (bundle id `app.thinkline.core`) is the only writer. Line, Focus, Map, and People read. Until the apps are signed with an Apple Developer account, they share `~/Library/Application Support/Thinkline` and talk to Core over the Unix socket in that folder. Other apps send writes over that socket and subscribe for change notifications. XPC and the App Group `group.app.thinkline` come back with signing. They open records with `thinkline://` links. The shared code lives in the Swift package `Packages/ThinklineKit`.
+Five macOS apps share one SQLite database. Thinkline Core (bundle id `app.thinkline.core`) is the only writer. Line, Focus, Map, and People read. Until the apps are signed with an Apple Developer account, they share `~/Library/Application Support/Thinkline` and talk to Core over the Unix socket in that folder. Other apps send writes over that socket and subscribe for change notifications. Core records voice notes into that folder and transcribes them with whisper.cpp, or with on-device Apple Speech when the model is not there. XPC and the App Group `group.app.thinkline` come back with signing. They open records with `thinkline://` links. The shared code lives in the Swift package `Packages/ThinklineKit`.
 
 Private entries, health data, and People data never go to a cloud AI. Cloud AI stays off until the owner turns it on for a job, and even then those three kinds of data stay on the Mac.
 

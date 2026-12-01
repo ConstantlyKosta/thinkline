@@ -1,0 +1,5 @@
+[
+  {"file": "en.wav", "language": "en", "text": "Please buy milk and bread tomorrow."},
+  {"file": "ru.wav", "language": "ru", "text": "Пожалуйста купите молоко и хлеб завтра."},
+  {"file": "he.wav", "language": "he", "text": "בבקשה תקנו חלב ולחם מחר."}
+]

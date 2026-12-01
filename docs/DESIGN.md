@@ -14,7 +14,7 @@ There is no Thinkline account and no Thinkline server. The Mac holds the data.
 
 Four apps plus a menu-bar helper ship together. Each app does one job.
 
-- **Thinkline Core** captures audio, transcribes it, runs AI, and is the only writer of the shared database.
+- **Thinkline Core** captures audio with a global hotkey, transcribes it, runs AI, and is the only writer of the shared database. A voice note shows up live in Line.
 - **Line** shows the timeline, search, and later the life-progress charts.
 - **Focus** shows tasks, the current task, a timer, and spoken nudges.
 - **Map** shows ideas and suggested links between notes.
@@ -42,7 +42,7 @@ You pick the models. The app ships with defaults.
 
 LM Studio is a separate app you install. Core talks to its OpenAI-compatible server at `http://127.0.0.1:1234/v1`. A cloud provider uses the same API shape (the MacPaw/OpenAI client) with a base URL and a key you type. The key goes in the macOS Keychain, not the database.
 
-Speech-to-text and embeddings run inside Core. The text model goes through the provider you picked.
+Speech-to-text and embeddings run inside Core. English and Russian use Whisper large-v3-turbo. Hebrew uses the ivrit.ai model. The owner can pin a language or leave detection on. Apple Speech is the on-device fallback when a Whisper model is not available. The text model goes through the provider you picked. The iPhone iCloud inbox waits for a Developer ID.
 
 Private entries, health data, and People notes never go to a cloud model, even if cloud is turned on for that job. An address other than localhost is labelled as cloud.
 
@@ -65,8 +65,8 @@ Distribution is a direct download that updates itself with Sparkle. The App Stor
 | TLModel | Records, ids, languages, and how sensitive a record is |
 | TLStore | The shared folder, the SQLite database, full-text search, dependency edges, and task timing |
 | TLIPC | The local socket to Core, change notifications, and `thinkline://` links between apps |
-| TLCapture | How a recording file is named |
-| TLSpeech | Which speech model a language uses |
+| TLCapture | Recording names, the 16 kHz WAV format, and the voice hotkey |
+| TLSpeech | Which speech model a language uses, and the whisper.cpp command |
 | TLEmbed | Embedding model id, and the rule that different models cannot be compared |
 | TLAI | Provider location, and the privacy guard |
 | TLExtract | The extraction request, checked by the privacy guard |
