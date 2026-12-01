@@ -63,7 +63,7 @@ final class DependencyTests: XCTestCase {
         }
     }
 
-    func testCaliforniaTripUnlocksWhenOneAlternativeIsDone() throws {
+    func testCaliforniaTripNeedsBothThePassportAndTheSavings() throws {
         let store = try ThinklineStore.open(at: directory, role: .writer)
         try insertCalifornia(store)
 
@@ -74,25 +74,47 @@ final class DependencyTests: XCTestCase {
         XCTAssertFalse(try store.isStartable(id: RecordID("california-trip")))
 
         try store.completeWorkItem(id: RecordID("renew-passport"))
-        XCTAssertEqual(try store.workItem(id: RecordID("save-5000"))?.status, .dismissed)
+        XCTAssertEqual(try store.workItem(id: RecordID("save-5000"))?.status, .open)
+        XCTAssertFalse(try store.isStartable(id: RecordID("california-trip")))
+        XCTAssertEqual(
+            try titles(store.nextDoableSteps(for: RecordID("california-trip"))),
+            ["Save $5000"]
+        )
+
+        try store.completeWorkItem(id: RecordID("save-5000"))
         XCTAssertTrue(try store.isStartable(id: RecordID("california-trip")))
         XCTAssertEqual(
             try titles(store.nextDoableSteps(for: RecordID("california-trip"))),
             ["California trip"]
         )
-
-        let graph = try store.dependencySubgraph(for: RecordID("california-trip"))
-        XCTAssertEqual(graph.items.count, 3)
-        XCTAssertEqual(graph.edges.count, 2)
     }
 
-    func testChoosingOneAlternativeDismissesTheOther() throws {
-        let store = try ThinklineStore.open(at: directory, role: .writer)
-        try insertCalifornia(store)
-        try store.chooseWorkItem(id: RecordID("save-5000"))
-        XCTAssertEqual(try store.workItem(id: RecordID("save-5000"))?.status, .chosen)
-        XCTAssertEqual(try store.workItem(id: RecordID("renew-passport"))?.status, .dismissed)
-        XCTAssertTrue(try store.isStartable(id: RecordID("california-trip")))
+    func testGettingToTheAirportNeedsEitherATaxiOrATrain() throws {
+        let completed = try ThinklineStore.open(at: directory, role: .writer)
+        try insertAirport(completed)
+        XCTAssertEqual(
+            try titles(completed.nextDoableSteps(for: RecordID("airport"))),
+            ["Take a taxi", "Take a train"]
+        )
+        XCTAssertFalse(try completed.isStartable(id: RecordID("airport")))
+
+        try completed.completeWorkItem(id: RecordID("taxi"))
+        XCTAssertEqual(try completed.workItem(id: RecordID("train"))?.status, .dismissed)
+        XCTAssertTrue(try completed.isStartable(id: RecordID("airport")))
+        XCTAssertEqual(
+            try titles(completed.nextDoableSteps(for: RecordID("airport"))),
+            ["Get to the airport"]
+        )
+
+        let chosen = try ThinklineStore.open(
+            at: directory.appendingPathComponent("choice", isDirectory: true),
+            role: .writer
+        )
+        try insertAirport(chosen)
+        try chosen.chooseWorkItem(id: RecordID("train"))
+        XCTAssertEqual(try chosen.workItem(id: RecordID("train"))?.status, .chosen)
+        XCTAssertEqual(try chosen.workItem(id: RecordID("taxi"))?.status, .dismissed)
+        XCTAssertTrue(try chosen.isStartable(id: RecordID("airport")))
     }
 
     func testAnOptionalBlockerDoesNotStopTheItem() throws {
@@ -181,16 +203,33 @@ final class DependencyTests: XCTestCase {
         try store.insertWorkItem(WorkItem(id: RecordID("renew-passport"), kind: .task, title: "Renew passport"))
         try store.insertWorkItem(WorkItem(id: RecordID("save-5000"), kind: .goal, title: "Save $5000"))
         for edge in [
-            ("passport-or", "renew-passport"),
-            ("savings-or", "save-5000"),
+            ("passport-blocks-trip", "renew-passport"),
+            ("savings-blocks-trip", "save-5000"),
         ] {
             try store.addDependency(
                 DependencyEdge(
                     id: edge.0,
                     blocker: RecordID(edge.1),
                     blocked: RecordID("california-trip"),
+                    kind: .requires,
+                    createdBy: .user
+                )
+            )
+        }
+    }
+
+    private func insertAirport(_ store: ThinklineStore) throws {
+        try store.insertWorkItem(WorkItem(id: RecordID("airport"), kind: .task, title: "Get to the airport"))
+        try store.insertWorkItem(WorkItem(id: RecordID("taxi"), kind: .task, title: "Take a taxi"))
+        try store.insertWorkItem(WorkItem(id: RecordID("train"), kind: .task, title: "Take a train"))
+        for edge in [("taxi-or", "taxi"), ("train-or", "train")] {
+            try store.addDependency(
+                DependencyEdge(
+                    id: edge.0,
+                    blocker: RecordID(edge.1),
+                    blocked: RecordID("airport"),
                     kind: .alternative,
-                    groupKey: "california-paths",
+                    groupKey: "airport-paths",
                     createdBy: .user
                 )
             )
