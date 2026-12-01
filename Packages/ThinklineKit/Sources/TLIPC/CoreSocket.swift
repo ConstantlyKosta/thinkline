@@ -37,11 +37,13 @@ public final class CoreSocketServer: @unchecked Sendable {
         let fd = listenFD
         listenFD = -1
         lock.unlock()
-        guard fd >= 0 else {
-            return
+        if fd >= 0 {
+            _ = shutdown(fd, Int32(SHUT_RDWR))
+            _ = close(fd)
         }
-        _ = shutdown(fd, Int32(SHUT_RDWR))
-        _ = close(fd)
+        // Quit must not leave core.sock behind. A later start also removes a
+        // leftover file before it binds, including one left by a crash.
+        _ = unlink(IPCLocations.socketURL(in: directory).path)
     }
 
     private func acceptLoop(listenFD: Int32) {
