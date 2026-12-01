@@ -103,6 +103,11 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     @objc private func newNote() {
         let noteWindow = noteWindow ?? makeNoteWindow()
         self.noteWindow = noteWindow
+        if let hosting = noteWindow.contentView as? NSHostingView<NewNoteView> {
+            hosting.rootView = NewNoteView { text in
+                self.saveNote(text)
+            }
+        }
         Task { @MainActor in
             self.present(noteWindow)
         }

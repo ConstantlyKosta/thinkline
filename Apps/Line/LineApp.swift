@@ -29,16 +29,26 @@ private struct LineRoot: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(entry.text)
+                    .accessibilityValue(
+                        entry.occurredAt.formatted(date: .abbreviated, time: .shortened)
+                    )
+                    .accessibilityIdentifier("line.note")
                 }
+                .accessibilityLabel(String(localized: "line.notes"))
+                .accessibilityIdentifier("line.notes")
             } else if phase == .live {
                 PlaceholderScreen(
                     title: String(localized: "app.name"),
-                    message: String(localized: "line.empty")
+                    message: String(localized: "line.empty"),
+                    statusIdentifier: "line.status"
                 )
             } else {
                 PlaceholderScreen(
                     title: String(localized: "app.name"),
-                    message: String(localized: "sample.unavailable")
+                    message: String(localized: "sample.unavailable"),
+                    statusIdentifier: "line.status"
                 )
             }
         }
