@@ -139,6 +139,29 @@
         }
       }
     },
+    "note.save.accessibility": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save note"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить заметку"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת הערה"
+          }
+        }
+      }
+    },
     "note.save": {
       "extractionState": "manual",
       "localizations": {
