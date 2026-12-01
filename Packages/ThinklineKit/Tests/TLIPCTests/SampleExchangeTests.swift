@@ -25,6 +25,25 @@ final class SampleExchangeTests: XCTestCase {
         XCTAssertEqual(try SampleRecordStore.load(from: directory), .hello)
     }
 
+    func testQuitRemovesTheSocketAndStartupReplacesAStaleOne() throws {
+        let directory = temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try SampleRecordStore.save(.hello, in: directory)
+        let socket = IPCLocations.socketURL(in: directory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: socket.path, contents: Data("stale".utf8))
+
+        let server = CoreSocketServer(directory: directory)
+        try server.start()
+        XCTAssertEqual(try CoreSocketClient.readSample(in: directory), .hello)
+
+        server.stop()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: socket.path))
+        XCTAssertThrowsError(try CoreSocketClient.readSample(in: directory)) { error in
+            XCTAssertEqual(error as? IPCError, .coreNotRunning)
+        }
+    }
+
     func testAMissingCoreIsReported() {
         let directory = temporaryDirectory()
         XCTAssertThrowsError(try CoreSocketClient.readSample(in: directory)) { error in

@@ -94,4 +94,4 @@ After the first pull request has run once, those check names appear in the list.
 
 ## What is not here yet
 
-The database, the microphone, Whisper, and the AI providers are later tickets. An Apple Developer account is not needed yet. The apps sign themselves to run on your Mac, and they share a normal folder instead of an App Group. The App Group, the sandbox, and XPC come back before a public release.
+The microphone, Whisper, and the AI providers are later tickets. The shared SQLite database, with keyword search, lives in `~/Library/Application Support/Thinkline`. An Apple Developer account is not needed yet. The apps sign themselves to run on your Mac, and they share a normal folder instead of an App Group. The App Group, the sandbox, and XPC come back before a public release.
