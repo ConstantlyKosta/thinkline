@@ -57,12 +57,14 @@ struct AISettingsSection: View {
 
             TextField(String(localized: "ai.lmStudio.address"), text: $lmStudioAddress)
                 .textFieldStyle(.roundedBorder)
+                .accessibilityLabel(String(localized: "ai.lmStudio.address"))
                 .onSubmit { commitAddress(lmStudioAddress, into: \.lmStudioBaseURL, reportErrors: true) }
                 .onChange(of: lmStudioAddress) { _, newValue in
                     commitAddress(newValue, into: \.lmStudioBaseURL, reportErrors: false)
                 }
             TextField(String(localized: "ai.cloud.address"), text: $cloudAddress)
                 .textFieldStyle(.roundedBorder)
+                .accessibilityLabel(String(localized: "ai.cloud.address"))
                 .onSubmit { commitAddress(cloudAddress, into: \.cloudBaseURL, reportErrors: true) }
                 .onChange(of: cloudAddress) { _, newValue in
                     commitAddress(newValue, into: \.cloudBaseURL, reportErrors: false)
@@ -74,6 +76,7 @@ struct AISettingsSection: View {
             }
 
             Toggle(String(localized: "ai.fallback"), isOn: cloudFallback)
+                .accessibilityLabel(String(localized: "ai.fallback"))
             keyRow
 
             Button(String(localized: "ai.refreshModels")) {
@@ -91,7 +94,8 @@ struct AISettingsSection: View {
                     .padding(.top, 4)
                 ForEach(Language.allCases, id: \.rawValue) { language in
                     ModelChoiceRow(
-                        title: languageName(language),
+                        taskTitle: taskTitle(task),
+                        languageTitle: languageName(language),
                         selection: selectionBinding(task: task, language: language),
                         lmStudioModels: lmStudioModels
                     )
@@ -118,8 +122,10 @@ struct AISettingsSection: View {
             HStack {
                 Button(String(localized: "ai.cloud.saveKey"), action: saveKey)
                     .disabled(apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityLabel(String(localized: "ai.cloud.saveKey"))
                 if keyIsSaved {
                     Button(String(localized: "ai.cloud.removeKey"), action: removeKey)
+                        .accessibilityLabel(String(localized: "ai.cloud.removeKey"))
                 }
             }
             if !keyStatus.isEmpty {
@@ -266,13 +272,14 @@ struct AISettingsSection: View {
 }
 
 private struct ModelChoiceRow: View {
-    var title: String
+    var taskTitle: String
+    var languageTitle: String
     @Binding var selection: ModelSelection
     var lmStudioModels: [String]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title)
+            Text(languageTitle)
             Picker(String(localized: "ai.provider.picker"), selection: $selection.provider) {
                 Text(String(localized: "ai.provider.local")).tag(AIProviderKind.lmStudio)
                 Text(String(localized: "ai.provider.cloud")).tag(AIProviderKind.cloud)
@@ -292,13 +299,21 @@ private struct ModelChoiceRow: View {
                 }
             }
             .pickerStyle(.menu)
+            .accessibilityLabel(modelLabel("ai.model.local"))
         } else if selection.provider == .lmStudio {
             TextField(String(localized: "ai.model.local"), text: $selection.localModelID)
                 .textFieldStyle(.roundedBorder)
+                .accessibilityLabel(modelLabel("ai.model.local"))
         } else {
             TextField(String(localized: "ai.model.cloud"), text: $selection.cloudModelID)
                 .textFieldStyle(.roundedBorder)
+                .accessibilityLabel(modelLabel("ai.model.cloud"))
         }
+    }
+
+    /// VoiceOver hears which task and language this model belongs to.
+    private func modelLabel(_ key: String.LocalizationValue) -> String {
+        "\(taskTitle), \(languageTitle), \(String(localized: key))"
     }
 
     private var localChoices: [String] {

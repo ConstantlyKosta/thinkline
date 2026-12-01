@@ -212,9 +212,9 @@
     "ai.memory.sixteen": {
       "extractionState": "manual",
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "This Mac has room for a larger local text model. Embeddings use Qwen3-Embedding-0.6B. You can still choose a 4B model." } },
-        "ru": { "stringUnit": { "state": "translated", "value": "У этого Mac хватает памяти для более крупной локальной модели. Для эмбеддингов используется Qwen3-Embedding-0.6B. Можно оставить модель около 4B." } },
-        "he": { "stringUnit": { "state": "translated", "value": "למק הזה יש מקום למודל טקסט מקומי גדול יותר. להטמעות נשתמש ב־Qwen3-Embedding-0.6B. עדיין אפשר לבחור מודל של כ־4B." } }
+        "en": { "stringUnit": { "state": "translated", "value": "This Mac has room for a larger local text model. The suggested text model is Qwen3-8B. Embeddings use Qwen3-Embedding-0.6B. You can still choose a 4B model." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "У этого Mac хватает памяти для более крупной локальной модели. Рекомендуемая текстовая модель — Qwen3-8B. Для эмбеддингов используется Qwen3-Embedding-0.6B. Можно оставить модель около 4B." } },
+        "he": { "stringUnit": { "state": "translated", "value": "למק הזה יש מקום למודל טקסט מקומי גדול יותר. מודל הטקסט המומלץ הוא Qwen3-8B. להטמעות נשתמש ב־Qwen3-Embedding-0.6B. עדיין אפשר לבחור מודל של כ־4B." } }
       }
     },
     "ai.lmStudio.address": {
