@@ -41,7 +41,7 @@ open Thinkline.xcodeproj
 
 In Xcode, choose the Line scheme at the top and press Run. Do the same for Focus, Map, and People. Each one shows a short placeholder in English.
 
-For ThinklineCore, press Run and look at the menu bar, not the Dock. Core has no Dock icon. A brain icon appears in the menu bar. Click it for Open window and Quit.
+For ThinklineCore, press Run and look at the menu bar, not the Dock. Core has no Dock icon. A brain icon appears in the menu bar. Click it for Open window and Quit. Open window brings the placeholder in front of other apps.
 
 To see Russian or Hebrew, open the scheme editor, set the App Language under Run, and run again. The words change. Mirroring Hebrew so the text starts on the right is deferred. See [docs/DECISIONS.md](docs/DECISIONS.md).
 

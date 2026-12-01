@@ -67,8 +67,44 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     @objc private func openMainWindow() {
         let mainWindow = window ?? makeWindow()
         window = mainWindow
-        NSApp.activate()
-        mainWindow.makeKeyAndOrderFront(nil)
+        // The status menu is still open here. A window ordered front during
+        // that click is dropped when the menu closes, so show it on the next turn.
+        Task { @MainActor in
+            self.present(mainWindow)
+        }
+    }
+
+    /// Bring the placeholder in front and give it the keyboard.
+    ///
+    /// Core is an `LSUIElement` app, so it is not the active app when this menu
+    /// item runs. `NSApp.activate()` only asks, and macOS 27 leaves the app in
+    /// the background, which hides the new window behind whatever was in front.
+    /// `activate(ignoringOtherApps:)` still brings an accessory app forward.
+    /// The window is lifted above other apps until that activation lands.
+    private func present(_ window: NSWindow) {
+        if window.isMiniaturized {
+            window.deminiaturize(nil)
+        }
+        if !window.isVisible {
+            window.center()
+        }
+        window.level = .floating
+        NSApp.unhide(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        window.orderFrontRegardless()
+        window.makeKeyAndOrderFront(nil)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard window.isVisible else { return }
+            if NSApp.isActive {
+                window.level = .normal
+                window.makeKeyAndOrderFront(nil)
+            } else {
+                NSApp.activate(ignoringOtherApps: true)
+                window.orderFrontRegardless()
+                window.makeKey()
+            }
+        }
     }
 
     @objc private func quit() {
@@ -93,6 +129,8 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
         window.setContentSize(NSSize(width: 720, height: 480))
         window.minSize = NSSize(width: 480, height: 320)
         window.isReleasedWhenClosed = false
+        window.hidesOnDeactivate = false
+        window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         window.center()
         return window
     }
