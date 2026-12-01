@@ -28,7 +28,9 @@ struct ThinklineCoreApp: App {
 final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
     private var window: NSWindow?
+    private var noteWindow: NSWindow?
     private var socketServer: CoreSocketServer?
+    private var commands: CoreCommands?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         startSharedFolder()
@@ -48,6 +50,12 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
         }
 
         let menu = NSMenu()
+        let noteItem = NSMenuItem(
+            title: String(localized: "menu.newNote"),
+            action: #selector(newNote),
+            keyEquivalent: "n"
+        )
+        noteItem.target = self
         let openItem = NSMenuItem(
             title: String(localized: "menu.openWindow"),
             action: #selector(openMainWindow),
@@ -60,6 +68,7 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
             keyEquivalent: "q"
         )
         quitItem.target = self
+        menu.addItem(noteItem)
         menu.addItem(openItem)
         menu.addItem(.separator())
         menu.addItem(quitItem)
@@ -72,16 +81,66 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
         socketServer?.stop()
     }
 
-    /// Writes the sample record, then listens for Line and the other apps.
+    /// Opens the database, writes the sample record, then listens for the other apps.
     private func startSharedFolder() {
         let directory = ThinklinePaths.dataDirectory()
         do {
             try SampleRecordStore.save(.hello, in: directory)
-            let server = CoreSocketServer(directory: directory)
+            let store = try ThinklineStore.open(at: directory, role: .writer)
+            let commands = CoreCommands(store: store, directory: directory)
+            let server = CoreSocketServer(directory: directory) { request in
+                commands.handle(request)
+            }
             try server.start()
+            self.commands = commands
             socketServer = server
+            CoreLoginItem.registerIfNeeded()
         } catch {
             NSLog("Thinkline Core could not open the shared folder: \(error)")
+        }
+    }
+
+    @objc private func newNote() {
+        let noteWindow = noteWindow ?? makeNoteWindow()
+        self.noteWindow = noteWindow
+        Task { @MainActor in
+            self.present(noteWindow)
+        }
+    }
+
+    private func makeNoteWindow() -> NSWindow {
+        let hosting = NSHostingView(
+            rootView: NewNoteView { text in
+                self.saveNote(text)
+            }
+        )
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 460, height: 140),
+            styleMask: [.titled, .closable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = String(localized: "note.title")
+        window.contentView = hosting
+        window.setContentSize(NSSize(width: 460, height: 140))
+        window.isReleasedWhenClosed = false
+        window.hidesOnDeactivate = false
+        window.collectionBehavior = [.moveToActiveSpace]
+        window.center()
+        return window
+    }
+
+    private func saveNote(_ text: String) {
+        guard let commands else {
+            NSLog("Thinkline Core has no database, so the note was not saved.")
+            return
+        }
+        do {
+            let change = try commands.createNote(text, language: commands.interfaceLanguage())
+            socketServer?.notify(change)
+            noteWindow?.close()
+        } catch {
+            NSLog("Thinkline Core could not save the note: \(error)")
         }
     }
 

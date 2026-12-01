@@ -4,7 +4,7 @@ Thinkline is a private place on your Mac for voice notes, your life timeline, th
 
 The repository is public so you can read it. It is not open source. See [LICENSE](LICENSE): all rights reserved, no permission to reuse the code.
 
-This repository is the foundation. The five apps open a placeholder window (Core lives in the menu bar and has no Dock icon). They share `~/Library/Application Support/Thinkline`. Core writes a sample record there and listens on a local socket. Line reads that record back. The shared Swift package has the module layout and the first rules, including "private, health, and People data never go to the cloud." The database, speech, and AI come in later tickets.
+This repository is the foundation. Core lives in the menu bar and has no Dock icon. The apps share `~/Library/Application Support/Thinkline`. Core is the only writer of the SQLite database. Choose New note… in Core's menu and the note shows up in an open Line window. Line says so when Core is not running, and connects again when Core starts. Private, health, and People data never go to the cloud. Speech and AI come in later tickets.
 
 ## The five apps
 
