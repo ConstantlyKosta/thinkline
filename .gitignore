@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Swift Package Manager
+**/.build/
+**/.swiftpm/
+
+# Xcode and XcodeGen output. The project file is generated from project.yml.
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+*.xcuserstate
+xcuserdata/
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Info.plists are written by XcodeGen from the properties in project.yml.
+Apps/Core/Info.plist
+Apps/Line/Info.plist
+Apps/Focus/Info.plist
+Apps/Map/Info.plist
+Apps/People/Info.plist
+
+# Secrets and signing material. Never commit these.
+.env
+*.p12
+*.pem
+*.mobileprovision
+*.cer
+*.certSigningRequest
