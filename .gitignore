@@ -2,6 +2,10 @@
 .DS_Store
 *.swp
 
+# Python
+__pycache__/
+*.pyc
+
 # Swift Package Manager
 **/.build/
 **/.swiftpm/
