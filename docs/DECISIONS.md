@@ -4,6 +4,8 @@ A decision stays in this file even if a later one replaces it. New entries go at
 
 ## 2026-12-01
 
+- The Hebrew right-to-left requirement still stands, but the on-screen fix is deferred. On a Mac, Line launched in Hebrew shows the Hebrew words, but the title, heading, and body stay on the left, the same as English. The layout tests only check a language flag, not the on-screen alignment. Fix this in a later ticket.
+- Core's menu-bar icon is an AppKit status item, not SwiftUI's menu-bar scene. The SwiftUI one did not appear when Core has no Dock icon.
 - The code is public on GitHub at `ConstantlyKosta/thinkline`, and it is not open source. Copyright (c) 2026 Konstantin Domnin. All rights reserved. No reuse is granted.
 - Mac first. An iPhone companion comes second, starting as capture plus a web view.
 - Four separate apps from the first release, plus the Thinkline Core menu-bar helper, on one shared data layer.
