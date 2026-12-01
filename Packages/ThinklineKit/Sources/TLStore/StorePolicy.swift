@@ -10,6 +10,7 @@ public enum StoreError: Error, Equatable {
 }
 
 public enum StorePolicy {
+    /// Reserved for the signed build. The live folder is `ThinklinePaths` until then.
     public static let appGroupIdentifier = "group.app.thinkline"
     public static let databaseFileName = "thinkline.sqlite"
 
@@ -19,7 +20,7 @@ public enum StorePolicy {
         }
     }
 
-    /// `groupDirectory` is the App Group folder. This does not open a database yet.
+    /// Joins a directory and the database file name. This does not open a database yet.
     public static func databasePath(in groupDirectory: String) -> String {
         let trimmed = groupDirectory.hasSuffix("/")
             ? String(groupDirectory.dropLast())

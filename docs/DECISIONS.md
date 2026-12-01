@@ -4,6 +4,7 @@ A decision stays in this file even if a later one replaces it. New entries go at
 
 ## 2026-12-01
 
+- Apple Developer enrollment stays deferred. The five apps are ad-hoc signed ("Sign to Run Locally") and the sandbox is off. They share `~/Library/Application Support/Thinkline`. Tests point that folder somewhere else with `THINKLINE_DATA_DIRECTORY`. There is no App Group yet. Core listens on the Unix socket `core.sock` in that folder, and Line, Focus, Map, and People connect as clients. Core is the only writer: a client cannot write the sample record. The App Group, the sandbox, and XPC come back in one ticket before a public release or the iPhone app.
 - Core stays a menu-bar app with no Dock icon. Opening its window calls `activate(ignoringOtherApps:)` and orders the window in front. `NSApp.activate()` does not bring an `LSUIElement` app forward, so on macOS 27 the window stayed hidden behind the app the owner was using.
 - The Hebrew right-to-left requirement still stands, but the on-screen fix is deferred. On a Mac, Line launched in Hebrew shows the Hebrew words, but the title, heading, and body stay on the left, the same as English. The layout tests only check a language flag, not the on-screen alignment. Fix this in a later ticket.
 - Core's menu-bar icon is an AppKit status item, not SwiftUI's menu-bar scene. The SwiftUI one did not appear when Core has no Dock icon.

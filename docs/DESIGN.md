@@ -20,9 +20,9 @@ Four apps plus a menu-bar helper ship together. Each app does one job.
 - **Map** shows ideas and suggested links between notes.
 - **People** shows a person, when you last spoke, and a nudge when someone is overdue.
 
-Core writes a SQLite file in a shared App Group folder. The other apps read that file. They send changes to Core over XPC, so two apps cannot write at the same time. A link such as `thinkline://person/<id>` opens the record in the right app.
+Core writes the shared data in `~/Library/Application Support/Thinkline`. The other apps read. They send changes to Core over a Unix socket in that folder (`core.sock`), so two apps cannot write at the same time. A link such as `thinkline://person/<id>` opens the record in the right app.
 
-Bundle ids: `app.thinkline.core`, `app.thinkline.line`, `app.thinkline.focus`, `app.thinkline.map`, `app.thinkline.people`. The App Group will be `group.app.thinkline`.
+Bundle ids: `app.thinkline.core`, `app.thinkline.line`, `app.thinkline.focus`, `app.thinkline.map`, `app.thinkline.people`. The apps are ad-hoc signed, with the sandbox off, until there is an Apple Developer account. The App Group `group.app.thinkline` and XPC come back with that account.
 
 ## Languages
 
@@ -63,8 +63,8 @@ Distribution is a direct download that updates itself with Sparkle. The App Stor
 | Module | Job |
 | --- | --- |
 | TLModel | Records, ids, languages, and how sensitive a record is |
-| TLStore | Where the database lives, and the rule that only Core may write |
-| TLIPC | `thinkline://` links between apps |
+| TLStore | The shared folder, and the rule that only Core may write |
+| TLIPC | The local socket to Core, and `thinkline://` links between apps |
 | TLCapture | How a recording file is named |
 | TLSpeech | Which speech model a language uses |
 | TLEmbed | Embedding model id, and the rule that different models cannot be compared |

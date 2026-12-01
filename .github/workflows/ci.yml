@@ -89,6 +89,7 @@ jobs:
           swift package --package-path Packages/ThinklineKit dump-package | grep -q '"TLDesign"'
 
       - name: Build all five apps unsigned
+        # project.yml signs ad-hoc for a local Mac. This generic build does not.
         run: |
           set -euo pipefail
           xcodebuild \
