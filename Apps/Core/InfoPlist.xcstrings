@@ -23,6 +23,22 @@
           }
         }
       }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Thinkline Core uses the microphone to record a voice note you start yourself." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Ядро Thinkline использует микрофон, чтобы записать голосовую заметку, которую вы начинаете сами." } },
+        "he": { "stringUnit": { "state": "translated", "value": "ליבת Thinkline משתמשת במיקרופון כדי להקליט הערה קולית שאתם מתחילים בעצמכם." } }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Thinkline Core uses on-device Apple Speech when a Whisper model is not on this Mac. Voice notes are not sent to Apple." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Ядро Thinkline использует распознавание речи Apple на этом Mac, когда модели Whisper нет. Голосовые заметки не отправляются в Apple." } },
+        "he": { "stringUnit": { "state": "translated", "value": "ליבת Thinkline משתמשת בזיהוי הדיבור של Apple במכשיר כשאין מודל Whisper ב-Mac הזה. הערות קוליות לא נשלחות ל-Apple." } }
+      }
     }
   },
   "version": "1.0"

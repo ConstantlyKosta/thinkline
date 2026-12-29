@@ -65,8 +65,8 @@ Distribution is a direct download that updates itself with Sparkle. The App Stor
 | TLModel | Records, ids, languages, and how sensitive a record is |
 | TLStore | The shared folder, the SQLite database, full-text search, dependency edges, and task timing |
 | TLIPC | The local socket to Core, change notifications, and `thinkline://` links between apps |
-| TLCapture | How a recording file is named |
-| TLSpeech | Which speech model a language uses |
+| TLCapture | How a recording file is named, saved, and started with a hotkey |
+| TLSpeech | Which speech model a language uses, and which engine transcribes |
 | TLEmbed | Embedding model id, and the rule that different models cannot be compared |
 | TLAI | Provider location, and the privacy guard |
 | TLExtract | The extraction request, checked by the privacy guard |

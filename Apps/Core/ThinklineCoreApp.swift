@@ -2,6 +2,7 @@ import AppKit
 import SwiftUI
 import TLDesign
 import TLIPC
+import TLSpeech
 import TLStore
 
 @main
@@ -29,8 +30,12 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
     private var window: NSWindow?
     private var noteWindow: NSWindow?
+    private var recordingWindow: NSWindow?
     private var socketServer: CoreSocketServer?
     private var commands: CoreCommands?
+    private var voice: VoiceNoteController?
+    private var voiceItem: NSMenuItem?
+    private var languageMenu: NSMenu?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         startSharedFolder()
@@ -49,7 +54,46 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
             button.toolTip = title
         }
 
+        item.menu = makeMenu()
+        item.isVisible = true
+        statusItem = item
+        refreshVoiceMenu()
+    }
+
+    private func makeMenu() -> NSMenu {
         let menu = NSMenu()
+        let voiceItem = NSMenuItem(
+            title: String(localized: "menu.startVoice"),
+            action: #selector(toggleVoice),
+            keyEquivalent: ""
+        )
+        voiceItem.target = self
+        voiceItem.setAccessibilityLabel(String(localized: "menu.startVoice"))
+        self.voiceItem = voiceItem
+        let hotkeyItem = NSMenuItem(
+            title: String(localized: "menu.voiceHotkey"),
+            action: #selector(chooseHotkey),
+            keyEquivalent: ""
+        )
+        hotkeyItem.target = self
+        let languageItem = NSMenuItem(
+            title: String(localized: "menu.speechLanguage"),
+            action: nil,
+            keyEquivalent: ""
+        )
+        let languageMenu = NSMenu()
+        for choice in SpeechLanguageChoice.allCases {
+            let item = NSMenuItem(
+                title: languageTitle(choice),
+                action: #selector(chooseLanguage(_:)),
+                keyEquivalent: ""
+            )
+            item.target = self
+            item.representedObject = choice.rawValue
+            languageMenu.addItem(item)
+        }
+        languageItem.submenu = languageMenu
+        self.languageMenu = languageMenu
         let noteItem = NSMenuItem(
             title: String(localized: "menu.newNote"),
             action: #selector(newNote),
@@ -68,13 +112,27 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
             keyEquivalent: "q"
         )
         quitItem.target = self
+        menu.addItem(voiceItem)
+        menu.addItem(hotkeyItem)
+        menu.addItem(languageItem)
         menu.addItem(noteItem)
         menu.addItem(openItem)
         menu.addItem(.separator())
         menu.addItem(quitItem)
-        item.menu = menu
-        item.isVisible = true
-        statusItem = item
+        return menu
+    }
+
+    private func languageTitle(_ choice: SpeechLanguageChoice) -> String {
+        switch choice {
+        case .automatic:
+            return String(localized: "menu.language.automatic")
+        case .english:
+            return String(localized: "menu.language.english")
+        case .russian:
+            return String(localized: "menu.language.russian")
+        case .hebrew:
+            return String(localized: "menu.language.hebrew")
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -94,10 +152,67 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
             try server.start()
             self.commands = commands
             socketServer = server
+            voice = VoiceNoteController(
+                commands: commands,
+                directory: directory,
+                server: server
+            ) { [weak self] in
+                self?.refreshVoiceMenu()
+            }
+            refreshVoiceMenu()
             CoreLoginItem.registerIfNeeded()
         } catch {
             NSLog("Thinkline Core could not open the shared folder: \(error)")
         }
+    }
+
+    @objc private func toggleVoice() {
+        voice?.toggle()
+    }
+
+    @objc private func chooseHotkey() {
+        Task { @MainActor in
+            guard let voice, let shortcut = HotkeyPrompt.capture() else { return }
+            voice.updateHotkey(shortcut)
+        }
+    }
+
+    @objc private func chooseLanguage(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String,
+              let choice = SpeechLanguageChoice(rawValue: raw)
+        else {
+            return
+        }
+        voice?.updateChoice(choice)
+    }
+
+    private func refreshVoiceMenu() {
+        let recording = voice?.isRecording == true
+        let start = String(localized: "menu.startVoice")
+        let stop = String(localized: "menu.stopVoice")
+        voiceItem?.title = recording ? stop : start
+        voiceItem?.setAccessibilityLabel(recording ? stop : start)
+        if let hotkey = voice?.voiceHotkey {
+            voiceItem?.toolTip = hotkey.displayName
+        }
+        if let choice = voice?.speechChoice {
+            for item in languageMenu?.items ?? [] {
+                item.state = (item.representedObject as? String) == choice.rawValue ? .on : .off
+            }
+        }
+        if recording {
+            showRecordingWindow()
+        } else {
+            recordingWindow?.orderOut(nil)
+        }
+    }
+
+    private func showRecordingWindow() {
+        let window = recordingWindow ?? RecordingWindowFactory.make { [weak self] in
+            self?.voice?.toggle()
+        }
+        recordingWindow = window
+        present(window)
     }
 
     @objc private func newNote() {

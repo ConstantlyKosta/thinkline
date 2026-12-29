@@ -2,6 +2,10 @@
 
 A decision stays in this file even if a later one replaces it. New entries go at the top of the date, or under a new date.
 
+## 2026-12-29
+
+- A voice note is a timeline entry linked to its WAV file in `recordings/`. Core records 16 kHz mono with AVAudioEngine. The menu-bar item Start voice note and the shortcut Control-Option-Space both start and stop a recording. The owner can change the shortcut from the menu. English and Russian use Whisper large-v3-turbo through whisper.cpp. Hebrew uses the ivrit.ai fine-tune, with the language forced to Hebrew. Automatic detection uses large-v3-turbo first, then the Hebrew model when the clip is Hebrew. whisper.cpp is MIT. Core looks for `whisper-cli` in the app bundle, on PATH, or from `THINKLINE_WHISPER_CLI`. `Tools/build-whisper.sh` builds it. The ggml files download on first use into the shared folder and are not committed. If whisper.cpp is missing or a model cannot be downloaded, Core uses on-device Apple Speech (`SFSpeechRecognizer` with `requiresOnDeviceRecognition`) and does not send the recording to Apple. The iCloud Drive inbox for an iPhone Shortcut stays deferred: watching that folder needs an iCloud entitlement, and this ad-hoc build has no Developer ID.
+
 ## 2026-12-01
 
 - Other apps do not write the database. They send create, update, and complete requests over `core.sock`, and Core does the write. Core then tells every subscribed app what changed. Line stays subscribed and shows the recent notes. If Core is not running, Line says so and connects again on its own when Core starts. Launch at login uses `SMAppService.mainApp.register()`, which is the app itself and does not need a Developer ID. macOS may still ask for approval under System Settings > General > Login Items. A separate login-item helper would need a Developer ID, so that path is not used. If registration throws on this ad-hoc build, add Thinkline Core there by hand. This agent cannot click that Settings screen.
