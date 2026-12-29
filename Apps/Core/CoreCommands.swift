@@ -63,6 +63,35 @@ struct CoreCommands: Sendable {
         )
     }
 
+    func createVoiceNote(transcript: String, language: Language, audioRelativePath: String) throws -> IPCChange {
+        let now = Date()
+        let id = UUID().uuidString
+        let entry = try VoiceNoteWriter.begin(
+            store: store,
+            audioRelativePath: audioRelativePath,
+            language: language,
+            placeholder: transcript,
+            now: now,
+            id: id
+        )
+        return IPCChange(
+            kind: "entry",
+            action: "created",
+            id: id,
+            entry: IPCEntrySummary(id: id, text: entry.transcript, occurredAt: entry.occurredAt)
+        )
+    }
+
+    func updateTranscript(id: String, text: String, language: Language) throws -> IPCChange {
+        let entry = try VoiceNoteWriter.finish(store: store, id: id, transcript: text, language: language)
+        return IPCChange(
+            kind: "entry",
+            action: "updated",
+            id: id,
+            entry: IPCEntrySummary(id: entry.id, text: entry.transcript, occurredAt: entry.occurredAt)
+        )
+    }
+
     private func updateEntry(_ request: IPCRequest) throws -> IPCResponse {
         guard let id = request.recordID, let text = trimmed(request.text) else {
             return invalid(request)

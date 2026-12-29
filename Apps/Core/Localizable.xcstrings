@@ -184,6 +184,198 @@
           }
         }
       }
+    },
+    "menu.startVoice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Start voice note" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Начать голосовую заметку" } },
+        "he": { "stringUnit": { "state": "translated", "value": "התחלת הערה קולית" } }
+      }
+    },
+    "menu.stopVoice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stop voice note" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Остановить голосовую заметку" } },
+        "he": { "stringUnit": { "state": "translated", "value": "עצירת הערה קולית" } }
+      }
+    },
+    "menu.voiceHotkey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Voice hotkey…" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Сочетание для голоса…" } },
+        "he": { "stringUnit": { "state": "translated", "value": "קיצור להקלטה…" } }
+      }
+    },
+    "menu.speechLanguage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Speech language" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Язык речи" } },
+        "he": { "stringUnit": { "state": "translated", "value": "שפת דיבור" } }
+      }
+    },
+    "menu.language.automatic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Automatic" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Автоматически" } },
+        "he": { "stringUnit": { "state": "translated", "value": "אוטומטי" } }
+      }
+    },
+    "menu.language.english": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "English" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Английский" } },
+        "he": { "stringUnit": { "state": "translated", "value": "אנגלית" } }
+      }
+    },
+    "menu.language.russian": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Russian" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Русский" } },
+        "he": { "stringUnit": { "state": "translated", "value": "רוסית" } }
+      }
+    },
+    "menu.language.hebrew": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Hebrew" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Иврит" } },
+        "he": { "stringUnit": { "state": "translated", "value": "עברית" } }
+      }
+    },
+    "voice.recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Recording" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Идёт запись" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מקליט" } }
+      }
+    },
+    "voice.recording.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Speak now. Stop when you are done." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Говорите. Остановите запись, когда закончите." } },
+        "he": { "stringUnit": { "state": "translated", "value": "דברו עכשיו. עצרו כשתסיימו." } }
+      }
+    },
+    "voice.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stop" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Стоп" } },
+        "he": { "stringUnit": { "state": "translated", "value": "עצירה" } }
+      }
+    },
+    "voice.stop.accessibility": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stop recording" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Остановить запись" } },
+        "he": { "stringUnit": { "state": "translated", "value": "עצירת ההקלטה" } }
+      }
+    },
+    "voice.transcribing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Transcribing…" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Расшифровка…" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מתמלל…" } }
+      }
+    },
+    "voice.downloading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Downloading the speech model…" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Загрузка модели речи…" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מוריד את מודל הדיבור…" } }
+      }
+    },
+    "voice.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not transcribe this voice note." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Не удалось расшифровать эту голосовую заметку." } },
+        "he": { "stringUnit": { "state": "translated", "value": "לא ניתן היה לתמלל את ההערה הקולית." } }
+      }
+    },
+    "voice.micDenied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Microphone access is off" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Доступ к микрофону выключен" } },
+        "he": { "stringUnit": { "state": "translated", "value": "הגישה למיקרופון כבויה" } }
+      }
+    },
+    "voice.micDenied.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Thinkline Core needs the microphone to record a voice note you start. You can turn it on in System Settings." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Ядру Thinkline нужен микрофон, чтобы записать голосовую заметку, которую вы начинаете сами. Включить его можно в Системных настройках." } },
+        "he": { "stringUnit": { "state": "translated", "value": "ליבת Thinkline צריכה את המיקרופון כדי להקליט הערה קולית שאתם מתחילים. אפשר להפעיל אותו בהגדרות המערכת." } }
+      }
+    },
+    "voice.speechDenied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Speech recognition is off" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Распознавание речи выключено" } },
+        "he": { "stringUnit": { "state": "translated", "value": "זיהוי הדיבור כבוי" } }
+      }
+    },
+    "voice.speechDenied.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apple Speech is the fallback when Whisper is not available. The recording stays on this Mac. You can turn speech recognition on in System Settings." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Apple Speech используется, когда Whisper недоступен. Запись остаётся на этом Mac. Распознавание речи можно включить в Системных настройках." } },
+        "he": { "stringUnit": { "state": "translated", "value": "Apple Speech משמש כגיבוי כש-Whisper אינו זמין. ההקלטה נשארת ב-Mac הזה. אפשר להפעיל זיהוי דיבור בהגדרות המערכת." } }
+      }
+    },
+    "voice.openSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open Settings" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Открыть настройки" } },
+        "he": { "stringUnit": { "state": "translated", "value": "פתיחת הגדרות" } }
+      }
+    },
+    "voice.ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "OK" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "OK" } },
+        "he": { "stringUnit": { "state": "translated", "value": "אישור" } }
+      }
+    },
+    "voice.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cancel" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Отмена" } },
+        "he": { "stringUnit": { "state": "translated", "value": "ביטול" } }
+      }
+    },
+    "voice.hotkey.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Press a new voice shortcut" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Нажмите новое сочетание для голоса" } },
+        "he": { "stringUnit": { "state": "translated", "value": "לחצו על קיצור חדש להקלטה" } }
+      }
+    },
+    "voice.hotkey.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Include Control, Option, Shift, or Command. Then choose OK." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Добавьте Control, Option, Shift или Command. Затем нажмите OK." } },
+        "he": { "stringUnit": { "state": "translated", "value": "כללו Control, Option, Shift או Command. אחר כך בחרו אישור." } }
+      }
     }
   },
   "version": "1.0"
