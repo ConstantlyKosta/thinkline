@@ -29,6 +29,7 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
     private var window: NSWindow?
     private var noteWindow: NSWindow?
+    private let noteFocus = NoteFocusSignal()
     private var socketServer: CoreSocketServer?
     private var commands: CoreCommands?
 
@@ -103,6 +104,11 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
     @objc private func newNote() {
         let noteWindow = noteWindow ?? makeNoteWindow()
         self.noteWindow = noteWindow
+        if let hosting = noteWindow.contentView as? NSHostingView<NewNoteView> {
+            hosting.rootView = NewNoteView(focus: noteFocus) { text in
+                self.saveNote(text)
+            }
+        }
         Task { @MainActor in
             self.present(noteWindow)
         }
@@ -110,7 +116,7 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeNoteWindow() -> NSWindow {
         let hosting = NSHostingView(
-            rootView: NewNoteView { text in
+            rootView: NewNoteView(focus: noteFocus) { text in
                 self.saveNote(text)
             }
         )
@@ -173,6 +179,7 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
         window.orderFrontRegardless()
         window.makeKeyAndOrderFront(nil)
+        focusNoteField(in: window)
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(300))
             guard window.isVisible else { return }
@@ -184,7 +191,35 @@ final class CoreAppDelegate: NSObject, NSApplicationDelegate {
                 window.orderFrontRegardless()
                 window.makeKey()
             }
+            // makeKeyAndOrderFront can clear the first responder. Focus again
+            // after the window is key, including the second time New note opens.
+            self.focusNoteField(in: window)
         }
+    }
+
+    /// SwiftUI `@FocusState` in `onAppear` runs when the root view is replaced,
+    /// which is before this accessory app is active and the window is key.
+    /// The text field only keeps the keyboard if it becomes first responder
+    /// after that.
+    private func focusNoteField(in window: NSWindow) {
+        guard window === noteWindow, let content = window.contentView else { return }
+        content.layoutSubtreeIfNeeded()
+        if let field = editableTextField(in: content) {
+            window.makeFirstResponder(field)
+        }
+        noteFocus.token += 1
+    }
+
+    private func editableTextField(in view: NSView) -> NSTextField? {
+        if let field = view as? NSTextField, field.isEditable {
+            return field
+        }
+        for subview in view.subviews {
+            if let field = editableTextField(in: subview) {
+                return field
+            }
+        }
+        return nil
     }
 
     @objc private func quit() {
