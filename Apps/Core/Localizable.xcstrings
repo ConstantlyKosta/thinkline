@@ -184,6 +184,238 @@
           }
         }
       }
+    },
+    "ai.section.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "AI" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "ИИ" } },
+        "he": { "stringUnit": { "state": "translated", "value": "בינה מלאכותית" } }
+      }
+    },
+    "ai.section.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Private notes, health data, and people stay on this Mac." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Личные заметки, данные о здоровье и люди остаются на этом Mac." } },
+        "he": { "stringUnit": { "state": "translated", "value": "הערות פרטיות, נתוני בריאות ואנשים נשארים על המק הזה." } }
+      }
+    },
+    "ai.memory.eight": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This Mac looks like 8 GB of memory. The suggested text model is Qwen3-4B. Embeddings use Qwen3-Embedding-0.6B." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Похоже, у этого Mac 8 ГБ памяти. Рекомендуемая текстовая модель — Qwen3-4B. Для эмбеддингов используется Qwen3-Embedding-0.6B." } },
+        "he": { "stringUnit": { "state": "translated", "value": "נראה שלמק הזה יש 8 ג׳יגה־בייט זיכרון. מודל הטקסט המומלץ הוא Qwen3-4B. להטמעות נשתמש ב־Qwen3-Embedding-0.6B." } }
+      }
+    },
+    "ai.memory.sixteen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This Mac has room for a larger local text model. The suggested text model is Qwen3-8B. Embeddings use Qwen3-Embedding-0.6B. You can still choose a 4B model." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "У этого Mac хватает памяти для более крупной локальной модели. Рекомендуемая текстовая модель — Qwen3-8B. Для эмбеддингов используется Qwen3-Embedding-0.6B. Можно оставить модель около 4B." } },
+        "he": { "stringUnit": { "state": "translated", "value": "למק הזה יש מקום למודל טקסט מקומי גדול יותר. מודל הטקסט המומלץ הוא Qwen3-8B. להטמעות נשתמש ב־Qwen3-Embedding-0.6B. עדיין אפשר לבחור מודל של כ־4B." } }
+      }
+    },
+    "ai.lmStudio.address": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "LM Studio address" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Адрес LM Studio" } },
+        "he": { "stringUnit": { "state": "translated", "value": "כתובת LM Studio" } }
+      }
+    },
+    "ai.cloud.address": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud address" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Адрес облака" } },
+        "he": { "stringUnit": { "state": "translated", "value": "כתובת הענן" } }
+      }
+    },
+    "ai.invalidAddress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Enter an http or https address, then press Return." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Введите адрес http или https и нажмите Return." } },
+        "he": { "stringUnit": { "state": "translated", "value": "הקלידו כתובת http או https ולחצו על Return." } }
+      }
+    },
+    "ai.saveFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The AI settings could not be saved." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Не удалось сохранить настройки ИИ." } },
+        "he": { "stringUnit": { "state": "translated", "value": "לא ניתן היה לשמור את הגדרות הבינה המלאכותית." } }
+      }
+    },
+    "ai.fallback": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "If LM Studio is not running, send ordinary notes to the cloud" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Если LM Studio не запущен, отправлять обычные заметки в облако" } },
+        "he": { "stringUnit": { "state": "translated", "value": "אם LM Studio לא פועל, לשלוח הערות רגילות לענן" } }
+      }
+    },
+    "ai.cloud.key": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud API key" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Ключ облачного API" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מפתח API לענן" } }
+      }
+    },
+    "ai.cloud.saveKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save key in Keychain" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Сохранить ключ в Связке ключей" } },
+        "he": { "stringUnit": { "state": "translated", "value": "שמירת המפתח במחזיק המפתחות" } }
+      }
+    },
+    "ai.cloud.keySaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A cloud key is saved in the Keychain." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Облачный ключ сохранён в Связке ключей." } },
+        "he": { "stringUnit": { "state": "translated", "value": "מפתח הענן שמור במחזיק המפתחות." } }
+      }
+    },
+    "ai.cloud.removeKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove key" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Удалить ключ" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מחיקת המפתח" } }
+      }
+    },
+    "ai.cloud.keyFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The key could not be saved in the Keychain." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Не удалось сохранить ключ в Связке ключей." } },
+        "he": { "stringUnit": { "state": "translated", "value": "לא ניתן היה לשמור את המפתח במחזיק המפתחות." } }
+      }
+    },
+    "ai.refreshModels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Load models from LM Studio" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Загрузить модели из LM Studio" } },
+        "he": { "stringUnit": { "state": "translated", "value": "טעינת מודלים מ-LM Studio" } }
+      }
+    },
+    "ai.models.loaded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Models loaded from LM Studio." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Модели загружены из LM Studio." } },
+        "he": { "stringUnit": { "state": "translated", "value": "המודלים נטענו מ-LM Studio." } }
+      }
+    },
+    "ai.models.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "LM Studio answered, but no model is loaded." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "LM Studio ответил, но ни одна модель не загружена." } },
+        "he": { "stringUnit": { "state": "translated", "value": "LM Studio ענה, אבל אין מודל טעון." } }
+      }
+    },
+    "ai.models.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "LM Studio did not answer. Check that it is running." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "LM Studio не ответил. Проверьте, что он запущен." } },
+        "he": { "stringUnit": { "state": "translated", "value": "LM Studio לא ענה. בדקו שהוא פועל." } }
+      }
+    },
+    "ai.task.extraction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Extraction" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Извлечение" } },
+        "he": { "stringUnit": { "state": "translated", "value": "חילוץ" } }
+      }
+    },
+    "ai.task.embedding": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Embeddings" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Эмбеддинги" } },
+        "he": { "stringUnit": { "state": "translated", "value": "הטמעות" } }
+      }
+    },
+    "ai.task.chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Chat" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Чат" } },
+        "he": { "stringUnit": { "state": "translated", "value": "צ׳אט" } }
+      }
+    },
+    "ai.provider.picker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Provider" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Провайдер" } },
+        "he": { "stringUnit": { "state": "translated", "value": "ספק" } }
+      }
+    },
+    "ai.provider.local": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "LM Studio" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "LM Studio" } },
+        "he": { "stringUnit": { "state": "translated", "value": "LM Studio" } }
+      }
+    },
+    "ai.provider.cloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Облако" } },
+        "he": { "stringUnit": { "state": "translated", "value": "ענן" } }
+      }
+    },
+    "ai.language.en": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "English" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Английский" } },
+        "he": { "stringUnit": { "state": "translated", "value": "אנגלית" } }
+      }
+    },
+    "ai.language.ru": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Russian" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Русский" } },
+        "he": { "stringUnit": { "state": "translated", "value": "רוסית" } }
+      }
+    },
+    "ai.language.he": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Hebrew" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Иврит" } },
+        "he": { "stringUnit": { "state": "translated", "value": "עברית" } }
+      }
+    },
+    "ai.model.local": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Local model" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Локальная модель" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מודל מקומי" } }
+      }
+    },
+    "ai.model.cloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud model" } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Облачная модель" } },
+        "he": { "stringUnit": { "state": "translated", "value": "מודל ענן" } }
+      }
     }
   },
   "version": "1.0"

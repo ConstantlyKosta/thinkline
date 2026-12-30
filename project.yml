@@ -159,11 +159,13 @@ targets:
           - Info.plist
     dependencies:
       - package: ThinklineKit
-        product: TLDesign
-      - package: ThinklineKit
         product: TLStore
       - package: ThinklineKit
         product: TLIPC
+      - package: ThinklineKit
+        product: TLAI
+      - package: ThinklineKit
+        product: TLModel
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.thinkline.core
