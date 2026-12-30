@@ -119,6 +119,7 @@ struct AISettingsSection: View {
         VStack(alignment: .leading, spacing: 8) {
             SecureField(String(localized: "ai.cloud.key"), text: $apiKeyDraft)
                 .textFieldStyle(.roundedBorder)
+                .accessibilityLabel(String(localized: "ai.cloud.key"))
             HStack {
                 Button(String(localized: "ai.cloud.saveKey"), action: saveKey)
                     .disabled(apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
