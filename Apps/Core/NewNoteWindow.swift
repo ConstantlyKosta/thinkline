@@ -1,8 +1,14 @@
 import SwiftUI
 
+/// Bumped after the note window is key. `@FocusState` set in `onAppear` is too early.
+final class NoteFocusSignal: ObservableObject {
+    @Published var token = 0
+}
+
 struct NewNoteView: View {
     @State private var text = ""
     @FocusState private var fieldFocused: Bool
+    @ObservedObject var focus: NoteFocusSignal
     var onSave: (String) -> Void
 
     var body: some View {
@@ -23,7 +29,7 @@ struct NewNoteView: View {
         }
         .padding(20)
         .frame(width: 420)
-        .onAppear {
+        .onChange(of: focus.token) { _, _ in
             fieldFocused = true
         }
     }
